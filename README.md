@@ -18,6 +18,9 @@ flowchart LR
 ```
 
 ---
+
+## Team Role Distribution (4 Members)
+
 | Member | Role | Owns | Branch prefix |
 | :--- | :--- | :--- | :--- |
 | **Nibir (Team Lead)** | Requirements, design, project management | Planning, Requirements, Design, release | `docs/nibir-*`, `chore/nibir-*` |
@@ -26,6 +29,7 @@ flowchart LR
 | **Nafez** | QA, documentation, admin portal | Testing, minutes, SRS/SDD assembly, admin page | `feature/nafez-*`, `docs/nafez-*` |
 
 See `CONTRIBUTING.md` for the workflow and `docs/PROJECT_PLAN.md` for the plan.
+
 ---
 
 ## Repository Structure
