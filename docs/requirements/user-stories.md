@@ -2,7 +2,7 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | 2026-12-01 | Shakib | First set of user stories |
+| 1.0 | 2026-12-01 | Shakib | Updated after review (US-10, version) |
 
 Format: "As a <user>, I want <goal> so that <reason>." Each story has acceptance criteria (Given / When / Then) and a MoSCoW priority: Must, Should, Could, Won't (this version).
 
@@ -19,7 +19,7 @@ Format: "As a <user>, I want <goal> so that <reason>." Each story has acceptance
 | US-07 | Cancel before pickup | Must | INT-06, FR-PAS-07 |
 | US-08 | Rate the driver | Should | INT-07, FR-PAS-08 |
 | US-09 | Driver goes online / offline | Must | Persona 2, Domain |
-| US-10 | Driver accepts a request | Must | Persona 2, Domain |
+| US-10 | Driver sees the assigned ride | Must | Persona 2, FR-PAS-04 |
 | US-11 | Driver updates trip status | Must | Persona 2, FR-PAS-06 |
 | US-12 | Admin sees system totals | Must | FR-ADM-01 |
 | US-13 | Admin suspends a user | Should | FR-ADM-02 |
@@ -80,14 +80,14 @@ As a driver, I want to switch online and offline so that I only get requests whe
 - **Given** I am logged in as a driver, **when** I switch to Online,
   **then** I can be matched; **when** I switch to Offline, **then** I get no new requests.
 
-### US-10 Accept a request (Must)
-As a driver, I want to see the pickup and fare before accepting so that I take worthwhile trips.
-- **Given** I am online and a passenger nearby books, **when** the request appears,
-  **then** I see pickup, drop-off and fare, and can accept it.
+### US-10 Driver sees the assigned ride (Must)
+As a driver, I want to see the pickup, drop-off and fare of the ride assigned to me so that I know what the trip pays before I start driving.
+- **Given** I am online and a passenger nearby books, **when** the system assigns the ride to me,
+  **then** I see the pickup, drop-off and fare.
 
 ### US-11 Update trip status (Must)
 As a driver, I want simple buttons for each trip stage so that the passenger is kept informed.
-- **Given** I accepted a ride, **when** I press "Arrived", "Start trip" and "Complete" in order,
+- **Given** a ride is assigned to me, **when** I press "Arrived", "Start trip" and "Complete" in order,
   **then** the ride status changes each time and the passenger sees it.
 
 ## Admin stories
