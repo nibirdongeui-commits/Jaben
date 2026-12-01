@@ -45,3 +45,22 @@ Windows 10/11 or Linux, XAMPP (Apache, PHP 8, MySQL 8), current Chrome/Edge/Fire
 ### 2.5 Assumptions
 - Driver location is entered or simulated, not real GPS.
 - Payment is cash and recorded as a fare amount only.
+
+## 3.1 Functional requirements (auth, passenger, admin)
+| ID | Requirement | Source | Priority |
+|---|---|---|---|
+| FR-AUTH-01 | A user can register as passenger or driver with name, email, phone and password | Domain | Must |
+| FR-AUTH-02 | Passwords are stored hashed, never in plain text | Domain | Must |
+| FR-AUTH-03 | A user can log in and is sent to the page for their role | Domain | Must |
+| FR-AUTH-04 | A user can log out, which ends the session | Domain | Must |
+| FR-PAS-01 | Passenger selects pickup and drop-off on a map | INT-05 | Must |
+| FR-PAS-02 | Passenger sees an estimated fare before booking | INT-01 | Must |
+| FR-PAS-03 | Fare estimate shows base, distance and surge parts | INT-02 | Should |
+| FR-PAS-04 | Passenger books a ride; the system assigns the best available driver within 60 s or reports none found | INT-03 | Must |
+| FR-PAS-05 | After matching, passenger sees driver name, vehicle number and rating | INT-04 | Must |
+| FR-PAS-06 | Passenger sees trip status: requested, matched, arrived, in progress, completed, cancelled | INT-05 | Must |
+| FR-PAS-07 | Passenger can cancel before pickup | INT-06 | Must |
+| FR-PAS-08 | Passenger can rate the driver 1 to 5 after completion | INT-07 | Should |
+| FR-ADM-01 | Admin sees totals: users, online drivers, active rides, revenue | Domain | Must |
+| FR-ADM-02 | Admin can suspend or reactivate a user | Domain | Should |
+| FR-ADM-03 | Every ride is stored with times, pickup, drop-off and fare | INT-08 | Must |
