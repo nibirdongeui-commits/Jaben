@@ -21,12 +21,14 @@ flowchart LR
 
 ## Team Role Distribution (4 Members)
 
-| Member | Role | Assigned Modules | Git Branch |
+| Member | Role | Owns | Branch prefix |
 | :--- | :--- | :--- | :--- |
-| **Nibir (Team Lead)** | System Architect & Backend Core | Repo management, MySQL schema, Auth & Trip Lifecycle APIs, PHP-to-C/C++ integration | `develop` / `feature/nibir-core-api` |
-| **Member 2** | Native Compute Engine Developer | Fare & surge calculation (`C`), Haversine driver matching (`C++`), CLI unit tests | `feature/m2-native-engine` |
-| **Member 3** | Passenger & Driver Frontend | Login/Register UI, Passenger map booking, live trip polling, Driver dashboard | `feature/m3-user-ui` |
-| **Member 4** | Admin Portal, QA & Documentation | Admin monitoring dashboard, SRS/SDD/API docs maintenance, API & E2E test reports | `feature/m4-admin-docs` |
+| **Nibir (Team Lead)** | Requirements, design, project management | Planning, Requirements, Design, release | `docs/nibir-*`, `chore/nibir-*` |
+| **Rakib** | Engine and backend developer | C/C++ engine, PHP REST API (core, passenger, driver) | `feature/rakib-*` |
+| **Shakib** | UI/UX and frontend developer | Passenger and driver web pages | `feature/shakib-*` |
+| **Nafez** | QA, documentation, admin portal | Testing, minutes, SRS/SDD assembly, admin page | `feature/nafez-*`, `docs/nafez-*` |
+
+See `CONTRIBUTING.md` for the workflow and `docs/PROJECT_PLAN.md` for the plan.
 
 ---
 
