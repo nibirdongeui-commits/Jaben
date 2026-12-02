@@ -106,3 +106,121 @@ Examples: 0 km → 1 min, 1.25 km → 4 min, 5 km → 15 min.
 ### 3.8 Bad data (FR-MATCH-08)
 CSV rows with latitude outside −90..90, longitude outside −180..180, text where a number should
 be, or missing columns are skipped. The header line is skipped. The program never crashes on them.
+
+## 4. Command-line contract (what PHP depends on)
+
+Rules for both programs:
+- Output is **exactly one line of JSON** on stdout.
+- Exit code **0** = success (including "no driver"), **1** = error.
+- On error the line is `{"error": "<message>"}`.
+
+### 4.1 fare_calculator
+```
+fare_calculator <distance_km> <duration_min> <base_fare> <per_km> <per_min> <surge>
+```
+
+| Argument | Type | Valid range |
+|---|---|---|
+| distance_km | decimal | ≥ 0 |
+| duration_min | decimal | ≥ 0 |
+| base_fare, per_km, per_min | decimal | ≥ 0 |
+| surge | decimal | 1.0 to 5.0 |
+
+Success (new in v1.0, adds the breakdown for FR-FARE-05):
+```
+> fare_calculator 5 15 50 22 3.5 1.5
+{"estimated_fare": 318.75, "base": 50.00, "distance_part": 110.00, "time_part": 52.50, "surge": 1.50, "surge_part": 106.25}
+```
+Error:
+```
+> fare_calculator 5 15 50 22 3.5 0.5
+{"error": "Surge must be between 1.0 and 5.0"}        (exit code 1)
+```
+
+### 4.2 driver_matcher
+```
+driver_matcher <pickup_lat> <pickup_lng> <drivers_csv_path>
+```
+CSV file (written by PHP, one driver per line, header optional):
+```
+driver_id,current_lat,current_lng,rating_avg
+1,23.7808875,90.4071420,4.90
+2,23.7925000,90.4078000,4.75
+```
+Success:
+```
+> driver_matcher 23.7800 90.4000 drivers.csv
+{"matched_driver_id": 1, "distance_km": 0.73, "eta_min": 3}
+```
+No driver within 5 km:
+```
+{"matched_driver_id": null}                             (exit code 0)
+```
+Errors (exit code 1): `Pickup coordinates are invalid`, `Drivers CSV file could not be opened`,
+and the usage message when the argument count is wrong.
+
+## 5. Pseudocode
+
+### 5.1 fare_calculator
+```
+main(args):
+    if count(args) != 6: print error "Usage: ..."; exit 1
+    for each arg: if not a finite number: print error "All arguments must be numbers"; exit 1
+    status = calculate_fare(distance, duration, base, per_km, per_min, surge, out parts)
+    if status != OK: print error message(status); exit 1
+    print JSON with estimated_fare and the parts (2 decimals); exit 0
+
+calculate_fare(...):
+    if any of distance, duration, base, per_km, per_min < 0: return ERR_NEGATIVE
+    if surge < 1.0 or surge > 5.0: return ERR_SURGE_RANGE
+    subtotal = base + per_km × distance + per_min × duration
+    fare = round2(subtotal × surge)
+    parts = {base, per_km × distance, per_min × duration, surge, fare − subtotal}
+    return OK
+```
+
+### 5.2 driver_matcher
+```
+main(args):
+    if count(args) != 3: print error "Usage: ..."; exit 1
+    if pickup lat/lng not numbers or out of range: print error "Pickup coordinates are invalid"; exit 1
+    drivers = load_drivers_csv(path)        // skips header and bad rows
+    if file could not be opened: print error "Drivers CSV file could not be opened"; exit 1
+    best = none
+    for each driver d:
+        dist = haversine(pickup, d)
+        if dist > 5.0: skip
+        s = dist × (1 + (5 − clamp(d.rating, 1, 5)) / 10)
+        if best is none
+           or s < best.score
+           or (s == best.score and dist < best.dist)
+           or (s == best.score and dist == best.dist and d.id < best.id):
+            best = d with s, dist
+    if best is none: print {"matched_driver_id": null}; exit 0
+    print {"matched_driver_id": best.id, "distance_km": round2(best.dist), "eta_min": eta(best.dist)}; exit 0
+```
+
+## 6. How PHP calls the engine (NFR-SEC-02)
+One helper, `api/config/engine.php` (built on Day 3 in `feature/rakib-core-api`):
+```php
+function run_engine(string $program, array $args): array
+{
+    $exe = __DIR__ . '/../../engine/bin/' . $program . (PHP_OS_FAMILY === 'Windows' ? '.exe' : '');
+    $cmd = escapeshellarg($exe);
+    foreach ($args as $a) {
+        $cmd .= ' ' . escapeshellarg((string)$a);   // every value escaped
+    }
+    $line = shell_exec($cmd);
+    $result = json_decode((string)$line, true);
+    if (!is_array($result)) {
+        return ['error' => 'Engine did not return valid JSON'];
+    }
+    return $result;
+}
+```
+- `book_ride.php` writes the online drivers to a temporary CSV with `tempnam()`, calls
+  `driver_matcher`, then deletes the file.
+- If the result has an `error` key, the API answers HTTP 500 with that message.
+
+## 7. Test design (NFR-REL-02, course template section 7)
+Test cases are chosen with **equivalence
