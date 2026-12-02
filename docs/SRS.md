@@ -1,44 +1,89 @@
-# Software Requirements Specification (SRS) — Jaben?
-**Version:** 1.0 (Baseline — Subject to iterative updates during implementation)
 
----
+# Software Requirements Specification: Jaben
 
-## 1. Purpose & Scope
-**Jaben?** automates point-to-point urban ride booking by connecting passengers with nearby available drivers, calculating transparent trip fares, and giving administrators real-time operational visibility.
+| Version | Date | Author | Change |
+|---|---|---|---|
+| 0.1 | 2026-12-01 | Nafez | Skeleton from IEEE 830 headings |
 
----
+Structure follows IEEE 830-1998. Sections marked _TBD_ are filled when the requirement PRs are merged.
 
-## 2. Functional Requirements
+## 1. Introduction
 
-### 2.1 Authentication & Account Management
-* **FR-01:** Users must be able to register as either a `passenger` or `driver` with a unique email and phone number.
-* **FR-02:** Driver registration must capture license number, vehicle model, and plate number.
-* **FR-03:** Users must authenticate via email and password, receiving role-based session state.
-* **FR-04:** Suspended accounts must be blocked from logging in or booking/accepting rides.
+### 1.1 Purpose
+_TBD (from srs-core.md)_
 
-### 2.2 Passenger Module
-* **FR-05:** Passengers must select pickup and drop-off coordinates on an interactive map.
-* **FR-06:** The system must display estimated distance, duration, and fare before booking confirmation.
-* **FR-07:** Passengers must be able to request a ride and view live trip status updates (`REQUESTED` to `COMPLETED`).
-* **FR-08:** Passengers may cancel a ride prior to `IN_PROGRESS` status.
-* **FR-09:** Upon trip completion, passengers must be able to submit a 1–5 star rating for the driver.
+### 1.2 Scope
+_TBD (from srs-core.md)_
 
-### 2.3 Driver Module
-* **FR-10:** Drivers must be able to toggle availability between `ONLINE` and `OFFLINE`.
-* **FR-11:** Online drivers must transmit updated latitude/longitude coordinates.
-* **FR-12:** Drivers must view matched ride requests and advance trip stages (`DRIVER_ARRIVED` -> `IN_PROGRESS` -> `COMPLETED`).
+### 1.3 Definitions, acronyms and abbreviations
+See `docs/requirements/glossary.md`.
 
-### 2.4 Automated Matching & Fare Engine
-* **FR-13:** Fare estimation must be computed by a compiled C binary using configurable base, per-km, per-minute, and surge parameters.
-* **FR-14:** Driver matching must be computed by a compiled C++ binary using Haversine distance within a 5 km radius weighted by driver rating.
+### 1.4 References
+_TBD_
 
-### 2.5 Administrative Monitoring
-* **FR-15:** Administrators must view total users, online drivers, active trips, and cumulative revenue.
-* **FR-16:** Administrators must be able to activate or suspend passenger and driver accounts.
+### 1.5 Overview
+Section 2 describes the product in general terms. Section 3 lists the specific, testable requirements with IDs, priorities and sources. Appendix A links each requirement to design, code and tests.
 
----
+## 2. Overall description
 
-## 3. Non-Functional Requirements
-* **NFR-01 (Android Readiness):** All backend endpoints must return stateless JSON payloads over HTTP so a native Android client can consume the exact same API.
-* **NFR-02 (Security):** Passwords must be hashed using `PASSWORD_BCRYPT`; all SQL queries must use PDO prepared statements; shell arguments passed to C/C++ binaries must be sanitized via `escapeshellarg()`.
-* **NFR-03 (Performance):** Native C/C++ matching and fare calculations must execute in under 100 ms per request.
+### 2.1 Product perspective
+_TBD_
+
+### 2.2 Product functions
+_TBD_
+
+### 2.3 User classes and characteristics
+_TBD_ (stakeholders: `docs/requirements/stakeholders.md`)
+
+### 2.4 Operating environment
+_TBD_
+
+### 2.5 Design and implementation constraints
+_TBD_
+
+### 2.6 Assumptions and dependencies
+_TBD_
+
+## 3. Specific requirements
+
+Each requirement has an ID, a priority (MoSCoW: Must, Should, Could, Won't) and a source (Interview, Survey, Domain, Persona).
+
+### 3.1 External interface requirements
+
+#### 3.1.1 User interfaces
+_TBD_
+
+#### 3.1.2 Software interfaces
+_TBD_ (PHP API, MySQL, C fare engine, C++ matcher)
+
+### 3.2 Functional requirements
+
+#### 3.2.1 Authentication
+_TBD_
+
+#### 3.2.2 Passenger
+_TBD_
+
+#### 3.2.3 Driver
+_TBD_
+
+#### 3.2.4 Fare estimation and driver matching
+_TBD_
+
+#### 3.2.5 Admin
+_TBD_
+
+### 3.3 Non-functional requirements
+_TBD_ (performance, security, usability, portability, reliability)
+
+### 3.4 User stories and acceptance criteria
+_TBD_
+
+## Appendix A. Traceability
+See `docs/TRACEABILITY.md`.
+
+## Appendix B. Requirement sources
+- `docs/requirements/interview-01.md`
+- `docs/requirements/domain-analysis.md`
+- `docs/requirements/survey-results.md`
+- `docs/requirements/personas.md`, `docs/requirements/user-stories.md`
