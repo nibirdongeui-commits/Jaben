@@ -291,7 +291,7 @@ Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Dr
 | ID | Requirement | Source | Priority |
 |---|---|---|---|
 | NFR-REL-01 | Identical fare and matching inputs shall produce identical outputs. | PROTO | Must |
-| NFR-REL-02 | All engine unit tests shall pass before an engine change is merged. The supporting requirements document records 26 current tests. | PROTO | Must |
+| NFR-REL-02 | All engine unit tests shall pass before an engine change is merged. | PROTO | Must |
 
 #### 3.3.4 Usability
 
