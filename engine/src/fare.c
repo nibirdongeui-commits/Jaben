@@ -12,7 +12,8 @@ static int is_valid_number(double x)
 
 static double round2(double x)
 {
-    return round(x * 100.0) / 100.0;
+    /* "+ 0.0" turns -0.00 into 0.00, so the output never shows "-0.00" */
+    return round(x * 100.0) / 100.0 + 0.0;
 }
 
 static int check_inputs(double distance_km, double duration_min,
