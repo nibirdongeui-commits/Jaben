@@ -39,17 +39,20 @@ The objectives are to:
 
 ### 3.1 Features to Be Tested
 
+
 | Area | Requirements | Testing Focus |
 |---|---|---|
-| Authentication | FR-01 to FR-04 | Registration, login, roles, suspended accounts |
-| Passenger Module | FR-05 to FR-09 | Maps, fare estimates, booking, cancellation, ratings |
-| Driver Module | FR-10 to FR-12 | Availability, location updates, trip stages |
-| Fare Engine | FR-13 | Fare calculation and configurable parameters |
-| Matching Engine | FR-14 | Haversine distance, 5 km radius, driver rating |
-| Administration | FR-15 to FR-16 | Dashboard statistics and account management |
-| Security | NFR-02 | Password hashing, prepared statements, safe shell arguments |
-| Performance | NFR-03 | C/C++ calculation execution under 100 ms |
-| API | NFR-01 | Stateless JSON responses over HTTP |
+| Authentication | FR-AUTH-01 to FR-AUTH-04 | Registration, login, logout, passwords |
+| Passenger | FR-PAS-01 to FR-PAS-08 | Maps, estimates, booking, ratings |
+| Driver | FR-DRI-01, FR-DRI-03, FR-DRI-04 | Availability, assigned rides, trip updates |
+| Fare | FR-FARE-01 to FR-FARE-06 | Fare calculation and breakdown |
+| Surge | FR-SURGE-01 to FR-SURGE-03 | Surge validation and display |
+| Matching | FR-MATCH-01 to FR-MATCH-08 | Distance, rating, matching |
+| Administration | FR-ADM-01 to FR-ADM-03 | Dashboard, account management |
+| Security | NFR-SEC-01 to NFR-SEC-04 | Password security, SQL, authorization |
+| Performance | NFR-PERF-01, NFR-PERF-02 | Response time, engine tests |
+| Reliability | NFR-REL-01, NFR-REL-02 | Consistency and test results |
+| Portability | NFR-PORT-01, NFR-PORT-02 | Windows/Linux compatibility |
 
 ### 3.2 Features Not Covered
 
