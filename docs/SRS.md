@@ -3,7 +3,7 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 1.0 | 2026-12-02 | Nafez | Consolidated SRS based on project requirements and supporting documents |
+| 0.9 | 2026-12-02 | Nafez | Draft for requirements review |
 
 ## 1. Introduction
 
