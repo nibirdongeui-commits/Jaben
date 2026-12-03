@@ -26,7 +26,8 @@ $input = get_json_input();
 $user_id = filter_var($input['user_id'] ?? null, FILTER_VALIDATE_INT);
 $status  = (string)($input['status'] ?? '');
 
-if ($user_id === false || !in_array($status, ['active', 'suspended'], true)) {
+if ($user_id === false || $user_id === null || $user_id <= 0
+    || !in_array($status, ['active', 'suspended'], true)) {
     send_json(false, 'user_id and a status of "active" or "suspended" are required', null, 400);
 }
 if ($user_id === $admin['user_id']) {
