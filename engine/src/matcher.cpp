@@ -1,4 +1,4 @@
-// matcher.cpp - Driver matching logic for Jaben? (FR-14)
+// matcher.cpp - Driver matching logic for Jaben (FR-MATCH-01 to FR-MATCH-08)
 #include "matcher.hpp"
 
 #include <algorithm>
@@ -47,7 +47,7 @@ double haversine_km(double lat1, double lng1, double lat2, double lng2) {
 }
 
 double match_score(double distance_km, double rating) {
-    const double r = std::max(0.0, std::min(5.0, rating));
+    const double r = std::max(1.0, std::min(5.0, rating));  // FR-MATCH-04: ratings count as 1 to 5
     return distance_km * (1.0 + (5.0 - r) / 10.0);
 }
 
