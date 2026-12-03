@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "Jaben API tests (Day 3)",
+    "description": "Run in order with the Collection Runner. Needs XAMPP running, the database imported from database/schema.sql, and the engine built. Change the baseUrl variable if your folder is not htdocs/Jaben.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost/Jaben/api" }
+  ],
+  "item": [
+    {
+      "name": "TC-AUTH-01 Login with wrong password gives 401",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"wrong\"}" },
+        "url": "{{baseUrl}}/auth/login.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 401', () => pm.response.to.have.status(401));",
+        "pm.test('success is false', () => pm.expect(pm.response.json().success).to.eql(false));"
+      ]}}]
+    },
+    {
+      "name": "TC-AUTH-02 Estimate without login gives 401",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "url": "{{baseUrl}}/passenger/estimate_fare.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 401', () => pm.response.to.have.status(401));"
+      ]}}]
+    },
+    {
+      "name": "TC-AUTH-03 Passenger login works",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"password\"}" },
+        "url": "{{baseUrl}}/auth/login.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('role is passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
+      ]}}]
+    },
+    {
+      "name": "TC-FARE-01 Estimate fare (Gulshan to Dhanmondi)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "url": "{{baseUrl}}/passenger/estimate_fare.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));",
+        "const d = pm.response.json().data;",
+        "pm.test('distance is 3.6 km', () => pm.expect(d.distance_km).to.eql(3.6));",
+        "pm.test('fare is 167.70', () => pm.expect(d.estimated_fare).to.eql(167.7));",
+        "pm.test('parts add up', () => { const b = d.breakdown; pm.expect(Math.round((b.base + b.distance_part + b.time_part + b.surge_part) * 100) / 100).to.eql(d.estimated_fare); });"
+      ]}}]
+    },
+    {
+      "name": "TC-SEC-01 Bad coordinates are refused (no command injection)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"pickup_lat\":\"1; dir\",\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "url": "{{baseUrl}}/passenger/estimate_fare.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 400', () => pm.response.to.have.status(400));"
+      ]}}]
+    },
+    {
+      "name": "TC-SEC-02 Passenger cannot open admin stats (403)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard_stats.php" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 403', () => pm.response.to.have.status(403));"
+      ]}}]
+    },
+    {
+      "name": "TC-AUTH-04 Logout",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout.php" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));"
+      ]}}]
+    },
+    {
+      "name": "TC-AUTH-05 After logout, estimate gives 401",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "url": "{{baseUrl}}/passenger/estimate_fare.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 401', () => pm.response.to.have.status(401));"
+      ]}}]
+    },
+    {
+      "name": "TC-ADM-01 Admin login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@jaben.com\",\"password\":\"password\"}" },
+        "url": "{{baseUrl}}/auth/login.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('role is admin', () => pm.expect(pm.response.json().data.role).to.eql('admin'));"
+      ]}}]
+    },
+    {
+      "name": "TC-ADM-02 Admin sees dashboard stats",
+      "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard_stats.php" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));",
+        "const d = pm.response.json().data;",
+        "pm.test('has 7 days of rides', () => pm.expect(d.rides_per_day.length).to.eql(7));",
+        "pm.test('has user count', () => pm.expect(d.total_users).to.be.above(0));"
+      ]}}]
+    },
+    {
+      "name": "TC-ADM-03 Admin cannot suspend self (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"user_id\":1,\"status\":\"suspended\"}" },
+        "url": "{{baseUrl}}/admin/manage_users.php"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 409', () => pm.response.to.have.status(409));"
+      ]}}]
+    },
+    {
+      "name": "TC-ADM-04 Logout admin",
+      "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout.php" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));"
+      ]}}]
+    }
+  ]
+}
