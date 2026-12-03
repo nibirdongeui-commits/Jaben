@@ -1,11 +1,12 @@
 /*
- * fare_calculator - command-line program called by PHP (SDD section 4.1)
+ * fare_calculator - command-line program called by PHP (FR-FARE-01 to FR-FARE-05)
  *
  * Usage:
  *   fare_calculator <distance_km> <duration_min> <base_fare> <per_km> <per_min> <surge>
  *
- * Output (stdout, one line of JSON):
- *   {"estimated_fare": 212.50}          exit code 0
+ * Output (stdout, one line of JSON), see docs/design/engine-design.md section 4.1:
+ *   {"estimated_fare": 212.50, "base": 50.00, "distance_part": 110.00,
+ *    "time_part": 52.50, "surge": 1.00, "surge_part": 0.00}   exit code 0
  *   {"error": "message"}                exit code 1
  */
 #include <errno.h>
@@ -31,7 +32,7 @@ static int print_error(const char *message)
 int main(int argc, char *argv[])
 {
     double values[6];
-    double fare = 0.0;
+    struct FareParts parts;
     int i;
     int status;
 
@@ -45,11 +46,14 @@ int main(int argc, char *argv[])
         }
     }
 
-    status = calculate_fare(values[0], values[1], values[2], values[3], values[4], values[5], &fare);
+    status = calculate_fare_parts(values[0], values[1], values[2], values[3], values[4], values[5], &parts);
     if (status != FARE_OK) {
         return print_error(fare_error_message(status));
     }
 
-    printf("{\"estimated_fare\": %.2f}\n", fare);
+    printf("{\"estimated_fare\": %.2f, \"base\": %.2f, \"distance_part\": %.2f, "
+           "\"time_part\": %.2f, \"surge\": %.2f, \"surge_part\": %.2f}\n",
+           parts.total, parts.base, parts.distance_part,
+           parts.time_part, parts.surge, parts.surge_part);
     return 0;
 }
