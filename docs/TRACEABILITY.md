@@ -3,7 +3,7 @@
 
 **Project:** Jaben — Ride-Hailing Web Platform  
 **Document:** Requirements Traceability Matrix  
-**Version:** 0.9  
+**Version:** 1.0  
 **Author:** Nafez  
 **Date:** 2026-12-02
 
@@ -109,7 +109,7 @@ It ensures that requirements are accounted for during design, development, and t
 
 ## 4. Notes
 
-- Requirement IDs, descriptions and priorities match the current SRS version 0.9.
+- Requirement IDs, descriptions and priorities match the current SRS version 1.0..
 - User Story IDs follow the user stories documented in the SRS and user-stories.md.
 - A dash (—) means the requirement has no direct user story and is checked through technical or system verification.
 - FR-DRI-02 is intentionally excluded because its behavior duplicates FR-MATCH-01.
