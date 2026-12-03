@@ -21,9 +21,9 @@ during design, development, and testing.
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-DRI-01 | [Exact description from SRS] | [Actual US ID] | [Priority] | Test | Specified |
-| FR-DRI-03 | [Exact description from SRS] | [Actual US ID] | [Priority] | Test | Specified |
-| FR-DRI-04 | [Exact description from SRS] | [Actual US ID] | [Priority] | Test | Specified |
+| FR-DRI-01 | [Switch availability online/offline] | [US-09] | [Must] | Test | Specified |
+| FR-DRI-03 | [View pickup, drop-off and fare] | [US-10] | [Must] | Test | Specified |
+| FR-DRI-04 | [Update ride status in correct order] | [US-11] | [Must] | Test | Specified |
 
 <!-- Add every remaining functional and non-functional
 requirement from your current SRS here. -->
