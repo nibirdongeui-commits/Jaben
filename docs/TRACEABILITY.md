@@ -21,7 +21,7 @@ It ensures that requirements are accounted for during design, development, and t
 |---|---|---|---|---|---|
 | FR-AUTH-01 | Register as a passenger or driver using name, email, phone number and password. | US-01 | Must | Functional test | Specified |
 | FR-AUTH-02 | Store passwords as secure hashes rather than plain text. | US-01 | Must | Security test | Specified |
-| FR-AUTH-03 | Authenticate users and direct them to the interface appropriate to their role. | US-01 | Must | Functional test | Specified |
+| FR-AUTH-03 | Authenticate users and direct passengers to the booking page, drivers to the driver dashboard, and admins to the admin dashboard. | US-01 | Must | Functional test | Specified |
 | FR-AUTH-04 | Allow users to log out and end their active session. | US-01 | Must | Functional test | Specified |
 
 ### 2.2 Passenger Requirements
@@ -54,7 +54,7 @@ It ensures that requirements are accounted for during design, development, and t
 | FR-FARE-03 | Reject negative distance, duration or rates. | — | Must | Boundary / unit test | Specified |
 | FR-FARE-04 | Reject non-numeric input, including NaN and infinity. | — | Must | Boundary / unit test | Specified |
 | FR-FARE-05 | Return base, distance, time and surge components for display. | US-03 | Should | Unit / API test | Specified |
-| FR-FARE-06 | Keep the completed ride fare equal to the booking estimate unless the drop-off location changes. | US-02 | Should | Integration test | Specified |
+| FR-FARE-06 | Keep the completed ride fare equal to the booking estimate. | US-02 | Should | Integration test | Specified |
 | FR-SURGE-01 | Restrict the surge multiplier to values between 1.0 and 5.0 inclusive. | US-02 | Must | Boundary / unit test | Specified |
 | FR-SURGE-02 | Keep fare-rule changes, including surge changes, out of v1.0 and require change request CR-01. | — | Won't | Scope inspection | Specified |
 | FR-SURGE-03 | Display the surge multiplier before booking confirmation when it is above 1.0. | US-03 | Should | UI / functional test | Specified |
@@ -91,7 +91,7 @@ It ensures that requirements are accounted for during design, development, and t
 | NFR-SEC-03 | Use prepared statements for SQL queries. | — | Must | Code inspection / security test | Specified |
 | NFR-SEC-04 | Reject driver and admin API requests without the required role using HTTP 403. | US-09, US-12 | Must | Authorization test | Specified |
 | NFR-REL-01 | Identical fare and matching inputs produce identical outputs. | — | Must | Repeatability test | Specified |
-| NFR-REL-02 | All engine unit tests pass before an engine change is merged. | — | Must | Automated test suite | Specified |
+| NFR-REL-02 | All engine unit tests shall pass before an engine change is merged. | — | Must | Automated test suite | Specified |
 | NFR-USE-01 | A new passenger can book a ride within four clicks or fewer after login. | US-04 | Should | Usability test | Specified |
 | NFR-USE-02 | Display fares in BDT with two decimal places and the ৳ symbol. | US-02 | Should | UI inspection / test | Specified |
 | NFR-PORT-01 | Run on Windows 10/11 and Linux with XAMPP, PHP 8 and MySQL 8. | — | Must | Environment compatibility test | Specified |
@@ -109,7 +109,7 @@ It ensures that requirements are accounted for during design, development, and t
 
 ## 4. Notes
 
-- Requirement IDs, descriptions and priorities match the current SRS version 1.0..
+- Requirement IDs, descriptions and priorities match the current SRS version 1.0.
 - User Story IDs follow the user stories documented in the SRS and user-stories.md.
 - A dash (—) means the requirement has no direct user story and is checked through technical or system verification.
 - FR-DRI-02 is intentionally excluded because its behavior duplicates FR-MATCH-01.
