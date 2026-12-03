@@ -1,3 +1,4 @@
+
 # Software Requirements Specification (SRS)
 # Jaben — Ride-Hailing Web Platform
 
@@ -226,10 +227,11 @@ The endpoint details are documented separately in `docs/API_DOCS.md`.
 
 | ID | Requirement | Source | Priority |
 |---|---|---|---|
-| FR-DRI-01 | The driver shall be able to switch availability between online and offline. | US-09 | Must || FR-DRI-02 | The system shall consider only online drivers who are not currently on another ride. | DA-03 | Must |
+| FR-DRI-01 | The driver shall be able to switch availability between online and offline. | US-09 | Must |
 | FR-DRI-03 | The driver shall be able to view the pickup location, drop-off location, and fare for an assigned ride. | US-10 | Must |
 | FR-DRI-04 | The driver shall be able to update the ride status to arrived, in progress, and completed in the correct order. | US-11 | Must |
 
+Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Driver Matching section.
 
 #### 3.2.4 Fare Estimation and Surge
 
@@ -419,4 +421,3 @@ Supporting documents:
 Every functional and non-functional requirement should be connected to its source, design component, implementation, and test case in the project's traceability matrix.
 
 The traceability matrix is maintained separately from this document and should be updated when requirements change.
-
