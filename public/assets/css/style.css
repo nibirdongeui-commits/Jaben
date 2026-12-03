@@ -1,0 +1,653 @@
+/* Jaben shared styles - see docs/design/ui-style-guide.md */
+:root {
+    /* Style guide palette (do not change) */
+    --jb-primary: #1B8A5A;
+    --jb-dark: #1F2933;
+    --jb-bg: #F5F7FA;
+    --jb-warning: #F0A202;
+    --jb-danger: #D64545;
+    --jb-muted: #7B8794;
+
+    /* Shades made from the palette */
+    --jb-primary-dark: #146B46;
+    --jb-primary-soft: #E7F4EE;
+    --jb-border: #E4E7EB;
+    --jb-surface: #FFFFFF;
+    --jb-radius: 16px;
+    --jb-radius-sm: 10px;
+    --jb-shadow: 0 1px 2px rgba(31, 41, 51, 0.06), 0 8px 24px rgba(31, 41, 51, 0.08);
+    --jb-shadow-lg: 0 2px 4px rgba(31, 41, 51, 0.06), 0 20px 48px rgba(31, 41, 51, 0.12);
+    --jb-header-h: 64px;
+}
+
+body {
+    background: var(--jb-bg);
+    color: var(--jb-dark);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--jb-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+a:hover {
+    color: var(--jb-primary-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Header bar on every page ---------- */
+.jb-header {
+    background: var(--jb-primary);
+    color: #fff;
+    min-height: var(--jb-header-h);
+    box-shadow: 0 2px 12px rgba(20, 107, 70, 0.25);
+    position: relative;
+    z-index: 1000;
+}
+.jb-header .navbar-brand {
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+.jb-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+    flex-shrink: 0;
+}
+.jb-header .jb-user {
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+.jb-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.jb-avatar svg {
+    width: 18px;
+    height: 18px;
+}
+.jb-header .btn-outline-light {
+    border-radius: 999px;
+    padding-left: 16px;
+    padding-right: 16px;
+    min-height: 36px;
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    min-height: 44px; /* easy to tap */
+    border-radius: var(--jb-radius-sm);
+    font-weight: 600;
+}
+/* Main buttons use the Jaben green */
+.btn-success {
+    --bs-btn-bg: var(--jb-primary);
+    --bs-btn-border-color: var(--jb-primary);
+    --bs-btn-hover-bg: var(--jb-primary-dark);
+    --bs-btn-hover-border-color: var(--jb-primary-dark);
+    --bs-btn-active-bg: var(--jb-primary-dark);
+    --bs-btn-active-border-color: var(--jb-primary-dark);
+    --bs-btn-disabled-bg: var(--jb-muted);
+    --bs-btn-disabled-border-color: var(--jb-muted);
+    --bs-btn-focus-shadow-rgb: 27, 138, 90;
+    box-shadow: 0 6px 16px rgba(27, 138, 90, 0.25);
+}
+.btn-success:disabled,
+.btn-success.disabled {
+    box-shadow: none;
+    opacity: 0.45;
+}
+.btn-lg-tall {
+    min-height: 52px;
+    font-size: 1.05rem;
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--jb-dark);
+    --bs-btn-border-color: var(--jb-border);
+    --bs-btn-hover-bg: var(--jb-bg);
+    --bs-btn-hover-color: var(--jb-dark);
+    --bs-btn-hover-border-color: #CBD2D9;
+    --bs-btn-active-bg: var(--jb-border);
+    --bs-btn-active-color: var(--jb-dark);
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+.form-control {
+    min-height: 48px;
+    border-radius: var(--jb-radius-sm);
+    border-color: var(--jb-border);
+    background-color: #FBFCFD;
+}
+.form-control:focus {
+    border-color: var(--jb-primary);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(27, 138, 90, 0.15);
+}
+.form-check-input:checked {
+    background-color: var(--jb-primary);
+    border-color: var(--jb-primary);
+}
+.jb-input-icon {
+    position: relative;
+}
+.jb-input-icon > svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--jb-muted);
+    pointer-events: none;
+}
+.jb-input-icon > .form-control {
+    padding-left: 42px;
+}
+
+/* Messages */
+.alert {
+    border-radius: var(--jb-radius-sm);
+    border: 0;
+    font-size: 0.95rem;
+}
+.alert-danger {
+    background: #FBECEC;
+    color: #A83232;
+    border-left: 4px solid var(--jb-danger);
+}
+.alert-success {
+    background: var(--jb-primary-soft);
+    color: var(--jb-primary-dark);
+    border-left: 4px solid var(--jb-primary);
+}
+.alert-warning {
+    background: #FEF6E6;
+    color: #8A5D00;
+    border-left: 4px solid var(--jb-warning);
+}
+
+/* ---------- Login and register ---------- */
+.jb-auth {
+    min-height: calc(100vh - var(--jb-header-h));
+    display: flex;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(27, 138, 90, 0.10), transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(240, 162, 2, 0.08), transparent 40%),
+        var(--jb-bg);
+}
+.jb-hero-eyebrow {
+    display: inline-block;
+    background: var(--jb-primary-soft);
+    color: var(--jb-primary-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+.jb-hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+}
+.jb-hero-title span {
+    color: var(--jb-primary);
+}
+.jb-hero-text {
+    color: var(--jb-muted);
+    font-size: 1.1rem;
+    max-width: 440px;
+    margin-bottom: 28px;
+}
+.jb-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+}
+.jb-features li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+}
+.jb-feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--jb-surface);
+    box-shadow: var(--jb-shadow);
+    color: var(--jb-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.jb-feature-icon svg {
+    width: 20px;
+    height: 20px;
+}
+.jb-feature-sub {
+    display: block;
+    color: var(--jb-muted);
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.jb-auth-card {
+    max-width: 440px;
+    margin: 0 auto;
+    border: 0;
+    border-radius: var(--jb-radius);
+    box-shadow: var(--jb-shadow-lg);
+    background: var(--jb-surface);
+}
+.jb-auth-card .card-body {
+    padding: 36px;
+}
+.jb-auth-title {
+    font-size: 1.5rem; /* 24 px page title */
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+.jb-auth-sub {
+    color: var(--jb-muted);
+    margin-bottom: 24px;
+}
+.jb-auth-foot {
+    border-top: 1px solid var(--jb-border);
+    margin-top: 24px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--jb-muted);
+}
+@media (max-width: 575px) {
+    .jb-auth {
+        padding-top: 20px;
+        align-items: flex-start;
+    }
+    .jb-auth-card .card-body {
+        padding: 24px;
+    }
+}
+
+/* Register: "I am a" choice as two big tiles (the radios are still real radios) */
+.jb-role-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.jb-role-choice .form-check {
+    margin: 0;
+    padding: 0;
+}
+.jb-role-choice .form-check-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.jb-role-choice .form-check-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 10px;
+    border: 2px solid var(--jb-border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+.jb-role-choice .form-check-label svg {
+    width: 26px;
+    height: 26px;
+    color: var(--jb-muted);
+}
+.jb-role-choice .form-check-label small {
+    font-weight: 400;
+    color: var(--jb-muted);
+}
+.jb-role-choice .form-check-input:checked + .form-check-label {
+    border-color: var(--jb-primary);
+    background: var(--jb-primary-soft);
+}
+.jb-role-choice .form-check-input:checked + .form-check-label svg {
+    color: var(--jb-primary);
+}
+.jb-role-choice .form-check-input:focus-visible + .form-check-label {
+    box-shadow: 0 0 0 4px rgba(27, 138, 90, 0.2);
+}
+.jb-driver-section {
+    background: var(--jb-bg);
+    border-radius: 12px;
+    padding: 16px 16px 4px;
+    margin-bottom: 16px;
+}
+.jb-section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--jb-muted);
+    margin-bottom: 12px;
+}
+
+/* ---------- Booking page: map on the left, panel on the right ---------- */
+.jb-booking {
+    display: flex;
+    height: calc(100vh - var(--jb-header-h));
+}
+.jb-map-wrap {
+    flex: 1 1 auto;
+    position: relative;
+    min-width: 0;
+}
+/* Any map (driver page etc. can reuse this) */
+.jb-map {
+    height: calc(100vh - 140px);
+    min-height: 360px;
+    border-radius: 12px;
+}
+/* The booking page map fills the whole left side */
+.jb-map-wrap .jb-map {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+}
+.jb-panel {
+    width: 420px;
+    flex-shrink: 0;
+    background: var(--jb-surface);
+    box-shadow: -8px 0 24px rgba(31, 41, 51, 0.08);
+    overflow-y: auto;
+    padding: 24px 28px;
+    position: relative;
+    z-index: 500;
+}
+.jb-panel-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+/* Panel goes under the map on phones */
+@media (max-width: 767px) {
+    .jb-booking {
+        flex-direction: column;
+        height: auto;
+    }
+    .jb-map-wrap {
+        height: 50vh;
+    }
+    .jb-panel {
+        width: 100%;
+        box-shadow: 0 -8px 24px rgba(31, 41, 51, 0.08);
+        border-radius: 0;
+        padding: 24px 20px;
+    }
+}
+
+/* 1-2-3 steps */
+.jb-steps {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 16px;
+    padding: 0;
+    list-style: none;
+}
+.jb-steps li {
+    flex: 1;
+    background: var(--jb-bg);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    color: var(--jb-muted);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.jb-steps b {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--jb-primary);
+    color: #fff;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Pickup / drop-off "route" card */
+.jb-route {
+    border: 1px solid var(--jb-border);
+    border-radius: 14px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    position: relative;
+}
+.jb-route-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+}
+.jb-route-row + .jb-route-row {
+    border-top: 1px solid var(--jb-border);
+}
+.jb-route-dot {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--jb-primary);
+    box-shadow: 0 0 0 4px var(--jb-primary-soft);
+}
+.jb-route-dot.is-drop {
+    border-radius: 3px;
+    background: var(--jb-dark);
+    box-shadow: 0 0 0 4px var(--jb-border);
+}
+/* Dashed line joining the pickup dot to the drop-off square */
+.jb-route-dot {
+    position: relative;
+}
+.jb-route-row:first-of-type .jb-route-dot::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 20px;
+    height: 34px;
+    border-left: 2px dashed #CBD2D9;
+}
+.jb-route-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--jb-muted);
+}
+.jb-route-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Fare estimate and breakdown */
+.jb-fare {
+    background: var(--jb-bg);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.jb-fare .table {
+    --bs-table-bg: transparent;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+.jb-fare .table td {
+    border-bottom: 1px dashed var(--jb-border);
+    padding: 5px 0;
+    color: var(--jb-muted);
+}
+.jb-fare .table td.text-end {
+    color: var(--jb-dark);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.jb-fare-totalrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding-top: 6px;
+    font-weight: 700;
+}
+.jb-fare-total {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--jb-primary);
+    font-variant-numeric: tabular-nums;
+}
+.jb-surge {
+    color: #8A5D00;
+    background: #FEF6E6;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.jb-hint {
+    color: var(--jb-muted);
+    font-weight: 400;
+}
+
+/* Waiting for a driver */
+.jb-searching {
+    background: var(--jb-primary-soft);
+    border-radius: 14px;
+    padding: 20px;
+    color: var(--jb-primary-dark);
+    font-weight: 600;
+}
+.jb-searching .spinner-border {
+    color: var(--jb-primary);
+}
+
+/* Matched driver */
+.jb-driver {
+    border: 2px solid var(--jb-primary) !important;
+    border-radius: 14px;
+    background: var(--jb-surface);
+}
+.jb-driver-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+.jb-driver-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--jb-primary-soft);
+    color: var(--jb-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.jb-driver-icon svg {
+    width: 24px;
+    height: 24px;
+}
+.jb-badge {
+    display: inline-block;
+    background: var(--jb-primary);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.jb-plate {
+    display: inline-block;
+    border: 2px solid var(--jb-dark);
+    border-radius: 6px;
+    padding: 0 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.jb-eta {
+    background: var(--jb-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 600;
+}
+#driver-rating {
+    color: var(--jb-warning);
+    font-weight: 700;
+}
+
+/* Leaflet tooltips (Pickup / Drop-off labels) */
+.leaflet-tooltip {
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 4px 10px;
+    box-shadow: var(--jb-shadow);
+}
+.leaflet-bar a {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+}
+.leaflet-bar {
+    border: 0 !important;
+    box-shadow: var(--jb-shadow) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Admin KPI cards */
+.jb-kpi .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
