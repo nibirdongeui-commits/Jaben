@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+// POST /auth/register.php - FR-AUTH-01, FR-AUTH-02 (docs/design/api-spec.md section 2)
+
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/response.php';
 
@@ -17,6 +19,14 @@ $role      = trim((string)($input['role'] ?? 'passenger'));
 
 if ($full_name === '' || $email === '' || $phone === '' || strlen($password) < 6) {
     send_json(false, 'All fields are required and password must be at least 6 characters', null, 400);
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    send_json(false, 'Please enter a valid email address', null, 400);
+}
+
+if (!preg_match('/^[0-9+\- ]{6,25}$/', $phone)) {
+    send_json(false, 'Please enter a valid phone number', null, 400);
 }
 
 if (!in_array($role, ['passenger', 'driver'], true)) {
