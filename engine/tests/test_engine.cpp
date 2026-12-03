@@ -76,6 +76,17 @@ static void test_fare() {
         }
     }
     check(all_add_up, "F12", "parts always add up to the total (25 input combinations)");
+
+    // Without surge the surge part must be exactly 0.00, never -0.00 (rounding bug found in review).
+    bool never_negative_zero = true;
+    for (int i = 1; i <= 2000; ++i) {
+        const double km = i * 0.01;
+        calculate_fare_parts(km, std::ceil(km / 20.0 * 60.0), BASE, PER_KM, PER_MIN, 1.0, &p);
+        if (std::signbit(p.surge_part) || p.surge_part != 0.0) {
+            never_negative_zero = false;
+        }
+    }
+    check(never_negative_zero, "F13", "no surge -> surge part is 0.00, never -0.00 (0.01 to 20 km)");
 }
 
 static void test_matcher() {
