@@ -3,9 +3,10 @@
 
 **Project:** Jaben — Ride-Hailing Web Platform  
 **Document:** Requirements Traceability Matrix  
-**Version:** 1.0  
+**Version:** 1.1  
 **Author:** Nafez  
-**Date:** 2026-12-03
+**Date:** 2026-12-04
+
 
 ## 1. Purpose
 
