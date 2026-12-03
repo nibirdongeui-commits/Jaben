@@ -4,7 +4,7 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.9 | 2026-12-02 | Nafez | Draft for requirements review |
+| 1.0 | 2026-12-03 | Nafez | Baseline after requirements review |
 
 ## 1. Introduction
 
@@ -207,7 +207,7 @@ The endpoint details are documented separately in `docs/API_DOCS.md`.
 |---|---|---|---|
 | FR-AUTH-01 | The system shall allow users to register as passengers or drivers using their name, email, phone number, and password. | Domain | Must |
 | FR-AUTH-02 | The system shall store passwords as secure hashes rather than plain text. | Domain | Must |
-| FR-AUTH-03 | The system shall authenticate users and direct them to the interface appropriate to their role. | Domain | Must |
+| FR-AUTH-03 | The system shall authenticate users and direct passengers to the booking page, drivers to the driver dashboard, and admins to the admin dashboard. | Domain | Must |
 | FR-AUTH-04 | The system shall allow users to log out and end their active session. | Domain | Must |
 
 #### 3.2.2 Passenger Functions
@@ -242,7 +242,7 @@ Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Dr
 | FR-FARE-03 | The fare engine shall reject negative distance, duration, or rates and return an error. | PROTO | Must |
 | FR-FARE-04 | The fare engine shall reject non-numeric input, including NaN and infinity. | PROTO | Must |
 | FR-FARE-05 | The fare estimate should return the base, distance, time, and surge components for display. | INT-02 | Should |
-| FR-FARE-06 | The final fare of a completed ride should equal the estimate shown at booking unless the drop-off location changes. | INT-09 | Should |
+| FR-FARE-06 | The final fare of a completed ride should equal the estimate shown at booking. | INT-09 | Should |
 | FR-SURGE-01 | The surge multiplier shall be between 1.0 and 5.0 inclusive. Other values shall be rejected. | DA-02, PROTO | Must |
 | FR-SURGE-02 | Changing fare rules, including surge, is out of scope for v1.0 and requires change request CR-01. | DA-02 | Won't |
 | FR-SURGE-03 | When surge is above 1.0, the passenger should see the multiplier before confirming the booking. | DA-02 | Should |
@@ -275,7 +275,7 @@ Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Dr
 | ID | Requirement | Source | Priority |
 |---|---|---|---|
 | NFR-PERF-01 | The fare estimate API shall respond in under 1 second on the demonstration laptop using XAMPP and localhost. | INT-01 | Must |
-| NFR-PERF-02 | The driver matcher should return a result in under 500 milliseconds for 1,000 online drivers. | INT-03 | Should |
+| NFR-PERF-02 | All engine unit tests shall pass before an engine change is merged. | INT-03 | Should |
 
 #### 3.3.2 Security
 
