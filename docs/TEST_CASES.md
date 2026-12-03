@@ -3,16 +3,18 @@
 
 | Version | Date | Author | Status |
 |---|---|---|---|
-| 1.0 | 2026-12-03 | Nafez | Initial test cases |
+| 1.0 | 2026-12-03 | Nafez | Updated to match SRS v1.0 |
 
 ## 1. Purpose
 
-This document contains test cases for verifying the functional and non-functional requirements of the Jaben ride-booking system.
+This document defines test cases for verifying the functional and non-functional requirements of the Jaben ride-booking system.
+
+All requirement references in this document use the official IDs defined in `docs/SRS.md`.
 
 ## 2. Test Case Format
 
 - **ID:** Unique test case identifier.
-- **Requirement:** Related SRS requirement.
+- **Requirement:** Related SRS requirement ID.
 - **Priority:** Must or Should.
 - **Preconditions:** Conditions required before testing.
 - **Steps:** Actions performed during testing.
@@ -21,459 +23,470 @@ This document contains test cases for verifying the functional and non-functiona
 ## 3. Authentication and Account Management
 
 ### TC-01 — Passenger Registration
-- **Requirement:** FR-01
+- **Requirement:** FR-AUTH-01
 - **Priority:** Must
-- **Preconditions:** Passenger does not already have an account.
+- **Preconditions:** Registration page is available.
 - **Steps:**
   1. Open registration.
   2. Select passenger role.
-  3. Enter valid name, email, phone, and password.
+  3. Enter name, email, phone number, and password.
   4. Submit the form.
-- **Expected Result:** Passenger account is created successfully.
+- **Expected Result:** Passenger account is created.
 
 ### TC-02 — Driver Registration
-- **Requirement:** FR-01, FR-02
+- **Requirement:** FR-AUTH-01
 - **Priority:** Must
-- **Preconditions:** Driver does not already have an account.
+- **Preconditions:** Registration page is available.
 - **Steps:**
   1. Open registration.
   2. Select driver role.
-  3. Enter valid account information.
-  4. Enter license number, vehicle model, and plate number.
-  5. Submit the form.
-- **Expected Result:** Driver account is created with the required driver and vehicle details.
+  3. Enter the required registration information.
+  4. Submit the form.
+- **Expected Result:** Driver account is created.
 
-### TC-03 — Duplicate Email Registration
-- **Requirement:** FR-01
+### TC-03 — Password Hashing
+- **Requirement:** FR-AUTH-02, NFR-SEC-01
 - **Priority:** Must
-- **Preconditions:** An account already exists with the email.
+- **Preconditions:** Registration is available.
 - **Steps:**
-  1. Open registration.
-  2. Enter an existing email.
-  3. Submit the form.
-- **Expected Result:** Registration is rejected with a clear validation message.
+  1. Register a new account.
+  2. Inspect the stored password in the database.
+- **Expected Result:** Password is stored as a bcrypt hash, not plain text.
 
-### TC-04 — Duplicate Phone Registration
-- **Requirement:** FR-01
+### TC-04 — Valid User Login
+- **Requirement:** FR-AUTH-03
 - **Priority:** Must
-- **Preconditions:** An account already exists with the phone number.
-- **Steps:**
-  1. Open registration.
-  2. Enter an existing phone number.
-  3. Submit the form.
-- **Expected Result:** Registration is rejected because the phone number must be unique.
-
-### TC-05 — Missing Driver Details
-- **Requirement:** FR-02
-- **Priority:** Must
-- **Preconditions:** Driver registration page is available.
-- **Steps:**
-  1. Select driver role.
-  2. Leave the license number or vehicle details empty.
-  3. Submit the form.
-- **Expected Result:** Required driver information is validated.
-
-### TC-06 — Valid Login
-- **Requirement:** FR-03
-- **Priority:** Must
-- **Preconditions:** A valid account exists.
+- **Preconditions:** A registered account exists.
 - **Steps:**
   1. Open login.
-  2. Enter the correct email and password.
-  3. Submit.
-- **Expected Result:** User is authenticated and receives the correct role-based session.
+  2. Enter valid credentials.
+  3. Submit the form.
+- **Expected Result:** User is authenticated and directed to the correct role interface.
 
-### TC-07 — Invalid Password
-- **Requirement:** FR-03
+### TC-05 — Invalid Login
+- **Requirement:** FR-AUTH-03
 - **Priority:** Must
-- **Preconditions:** A valid account exists.
+- **Preconditions:** A registered account exists.
 - **Steps:**
-  1. Enter the registered email.
-  2. Enter an incorrect password.
-  3. Submit.
-- **Expected Result:** Login is rejected without exposing sensitive information.
+  1. Enter an incorrect password.
+  2. Submit the form.
+- **Expected Result:** Login is rejected and an error message is displayed.
 
-### TC-08 — Suspended Account Login
-- **Requirement:** FR-04
+### TC-06 — User Logout
+- **Requirement:** FR-AUTH-04
 - **Priority:** Must
-- **Preconditions:** Account is suspended.
+- **Preconditions:** User is logged in.
 - **Steps:**
-  1. Attempt to log in using the suspended account.
-- **Expected Result:** Login is blocked.
-
-### TC-09 — Suspended Passenger Booking
-- **Requirement:** FR-04
-- **Priority:** Must
-- **Preconditions:** Passenger account is suspended.
-- **Steps:**
-  1. Attempt to request a ride.
-- **Expected Result:** Booking is blocked.
-
-### TC-10 — Suspended Driver Accepting Rides
-- **Requirement:** FR-04
-- **Priority:** Must
-- **Preconditions:** Driver account is suspended.
-- **Steps:**
-  1. Attempt to go online or accept a ride.
-- **Expected Result:** Driver cannot accept rides.
+  1. Select logout.
+  2. Attempt to access a protected page.
+- **Expected Result:** Session ends and protected access is denied.
 
 ## 4. Passenger Module
 
-### TC-11 — Select Pickup Location
-- **Requirement:** FR-05
+### TC-07 — Select Pickup Location
+- **Requirement:** FR-PAS-01
 - **Priority:** Must
 - **Preconditions:** Passenger is logged in.
 - **Steps:**
   1. Open the booking map.
-  2. Select a pickup coordinate.
+  2. Select a pickup location.
 - **Expected Result:** Selected pickup location is displayed.
 
-### TC-12 — Select Drop-off Location
-- **Requirement:** FR-05
+### TC-08 — Select Drop-off Location
+- **Requirement:** FR-PAS-01
 - **Priority:** Must
 - **Preconditions:** Passenger is on the booking map.
 - **Steps:**
-  1. Select a valid drop-off coordinate.
+  1. Select a drop-off location.
 - **Expected Result:** Selected destination is displayed.
 
-### TC-13 — Calculate Estimated Distance
-- **Requirement:** FR-06
+### TC-09 — Calculate Estimated Fare
+- **Requirement:** FR-PAS-02, FR-FARE-01
 - **Priority:** Must
-- **Preconditions:** Valid pickup and drop-off coordinates are selected.
+- **Preconditions:** Valid pickup and drop-off locations are selected.
 - **Steps:**
   1. Request a fare estimate.
-- **Expected Result:** System displays the estimated trip distance.
+- **Expected Result:** Estimated fare is calculated and displayed before booking.
 
-### TC-14 — Calculate Estimated Duration
-- **Requirement:** FR-06
-- **Priority:** Must
-- **Preconditions:** Valid trip coordinates are selected.
+### TC-10 — Display Fare Breakdown
+- **Requirement:** FR-PAS-03, FR-FARE-05
+- **Priority:** Should
+- **Preconditions:** Fare estimate is available.
 - **Steps:**
-  1. Request a fare estimate.
-- **Expected Result:** System displays the estimated trip duration.
+  1. Open the fare details.
+- **Expected Result:** Base fare, distance charge, time charge, and surge component are displayed.
 
-### TC-15 — Display Estimated Fare
-- **Requirement:** FR-06, FR-13
+### TC-11 — Book a Ride
+- **Requirement:** FR-PAS-04
 - **Priority:** Must
-- **Preconditions:** Valid trip coordinates and fare configuration exist.
+- **Preconditions:** Passenger is authenticated and valid trip locations are selected.
 - **Steps:**
-  1. Request a fare estimate.
-- **Expected Result:** System displays the calculated estimated fare before booking confirmation.
+  1. Request a ride.
+  2. Confirm booking.
+- **Expected Result:** Ride request is created and driver matching begins.
 
-### TC-16 — Request a Ride
-- **Requirement:** FR-07
+### TC-12 — Find an Available Driver
+- **Requirement:** FR-PAS-04, FR-MATCH-01
 - **Priority:** Must
-- **Preconditions:** Passenger is authenticated and has selected valid locations.
+- **Preconditions:** At least one eligible driver is available.
 - **Steps:**
-  1. Confirm the ride request.
-- **Expected Result:** A ride is created with status REQUESTED.
+  1. Request a ride.
+  2. Run the matching process.
+- **Expected Result:** An eligible available driver is assigned within 60 seconds.
 
-### TC-17 — View Requested Ride Status
-- **Requirement:** FR-07
+### TC-13 — No Driver Available
+- **Requirement:** FR-PAS-04, FR-MATCH-06
 - **Priority:** Must
-- **Preconditions:** Passenger has an active ride.
+- **Preconditions:** No eligible driver is available.
+- **Steps:**
+  1. Request a ride.
+  2. Run the matching process.
+- **Expected Result:** Passenger is informed that no driver was found.
+
+### TC-14 — Display Matched Driver Information
+- **Requirement:** FR-PAS-05
+- **Priority:** Must
+- **Preconditions:** Ride has been matched.
+- **Steps:**
+  1. Open the ride details.
+- **Expected Result:** Driver name, vehicle number, and rating are displayed.
+
+### TC-15 — Display Requested Ride Status
+- **Requirement:** FR-PAS-06
+- **Priority:** Must
+- **Preconditions:** Passenger has requested a ride.
 - **Steps:**
   1. Open trip status.
 - **Expected Result:** Current ride status is displayed.
 
-### TC-18 — View Updated Ride Status
-- **Requirement:** FR-07
+### TC-16 — Display Updated Ride Status
+- **Requirement:** FR-PAS-06
 - **Priority:** Must
 - **Preconditions:** Passenger has an active ride.
 - **Steps:**
-  1. Driver advances the ride status.
-  2. Passenger refreshes or receives the status update.
-- **Expected Result:** Passenger sees the latest available trip status.
+  1. Driver updates the ride status.
+  2. Passenger refreshes or receives the update.
+- **Expected Result:** Latest ride status is displayed.
 
-### TC-19 — Cancel Ride Before Trip Starts
-- **Requirement:** FR-08
+### TC-17 — Cancel Ride Before Pickup
+- **Requirement:** FR-PAS-07
 - **Priority:** Must
-- **Preconditions:** Ride is not IN_PROGRESS.
+- **Preconditions:** Ride is matched but has not started.
 - **Steps:**
   1. Open active ride.
-  2. Select cancel.
+  2. Select Cancel.
   3. Confirm cancellation.
-- **Expected Result:** Ride status changes to CANCELLED.
+- **Expected Result:** Ride is marked cancelled and driver becomes available again.
 
-### TC-20 — Reject Cancellation After Trip Starts
-- **Requirement:** FR-08
+### TC-18 — Prevent Cancellation During Trip
+- **Requirement:** FR-PAS-07
 - **Priority:** Must
-- **Preconditions:** Ride status is IN_PROGRESS.
+- **Preconditions:** Ride is already in progress.
 - **Steps:**
-  1. Attempt to cancel the ride.
-- **Expected Result:** Cancellation is rejected.
+  1. Open active ride.
+  2. Check cancellation controls.
+- **Expected Result:** Cancellation option is not shown.
 
-### TC-21 — Submit Driver Rating
-- **Requirement:** FR-09
-- **Priority:** Must
-- **Preconditions:** Ride status is COMPLETED.
-- **Steps:**
-  1. Open rating form.
-  2. Select a rating from 1 to 5 stars.
-  3. Submit.
-- **Expected Result:** Rating is accepted and associated with the completed ride.
-
-### TC-22 — Reject Rating Outside Valid Range
-- **Requirement:** FR-09
-- **Priority:** Must
+### TC-19 — Submit Driver Rating
+- **Requirement:** FR-PAS-08
+- **Priority:** Should
 - **Preconditions:** Ride is completed.
 - **Steps:**
-  1. Attempt to submit a rating below 1 or above 5.
+  1. Open rating form.
+  2. Select a rating from 1 to 5.
+  3. Submit the rating.
+- **Expected Result:** Rating is saved and driver's average rating is updated.
+
+### TC-20 — Reject Invalid Driver Rating
+- **Requirement:** FR-PAS-08
+- **Priority:** Should
+- **Preconditions:** Ride is completed.
+- **Steps:**
+  1. Attempt to submit a rating outside the 1–5 range.
 - **Expected Result:** Invalid rating is rejected.
 
 ## 5. Driver Module
 
-### TC-23 — Set Driver Online
-- **Requirement:** FR-10
+### TC-21 — Set Driver Online
+- **Requirement:** FR-DRI-01
 - **Priority:** Must
-- **Preconditions:** Driver is authenticated and active.
+- **Preconditions:** Driver is logged in.
 - **Steps:**
   1. Open driver dashboard.
-  2. Toggle availability to ONLINE.
-- **Expected Result:** Driver availability changes to ONLINE.
+  2. Select Online.
+- **Expected Result:** Driver availability changes to online.
 
-### TC-24 — Set Driver Offline
-- **Requirement:** FR-10
+### TC-22 — Set Driver Offline
+- **Requirement:** FR-DRI-01
 - **Priority:** Must
-- **Preconditions:** Driver is ONLINE.
+- **Preconditions:** Driver is online.
 - **Steps:**
-  1. Toggle availability to OFFLINE.
-- **Expected Result:** Driver availability changes to OFFLINE.
+  1. Select Offline.
+- **Expected Result:** Driver becomes unavailable for new ride assignments.
 
-### TC-25 — Update Driver Location
-- **Requirement:** FR-11
+### TC-23 — View Assigned Ride Details
+- **Requirement:** FR-DRI-03
 - **Priority:** Must
-- **Preconditions:** Driver is online and location permission is available.
+- **Preconditions:** A ride is assigned to the driver.
 - **Steps:**
-  1. Send updated latitude and longitude.
-- **Expected Result:** System stores or updates the driver's latest location.
+  1. Open assigned ride.
+- **Expected Result:** Pickup location, drop-off location, and fare are displayed.
 
-### TC-26 — View Matched Ride Request
-- **Requirement:** FR-12
+### TC-24 — Update Ride Status to Arrived
+- **Requirement:** FR-DRI-04
 - **Priority:** Must
-- **Preconditions:** Driver has been matched with a ride.
+- **Preconditions:** Ride is assigned to the driver.
 - **Steps:**
-  1. Open driver dashboard.
-  2. View the assigned ride.
-- **Expected Result:** Matched ride information is displayed.
+  1. Select Arrived.
+- **Expected Result:** Ride status changes to arrived.
 
-### TC-27 — Mark Driver Arrived
-- **Requirement:** FR-12
+### TC-25 — Start Trip
+- **Requirement:** FR-DRI-04
 - **Priority:** Must
-- **Preconditions:** Ride status is MATCHED.
+- **Preconditions:** Driver has arrived.
 - **Steps:**
-  1. Driver selects Arrived.
-- **Expected Result:** Ride status changes to DRIVER_ARRIVED.
+  1. Select Start Trip.
+- **Expected Result:** Ride status changes to in progress.
 
-### TC-28 — Start Trip
-- **Requirement:** FR-12
+### TC-26 — Complete Trip
+- **Requirement:** FR-DRI-04
 - **Priority:** Must
-- **Preconditions:** Ride status is DRIVER_ARRIVED.
+- **Preconditions:** Ride is in progress.
 - **Steps:**
-  1. Driver selects Start Trip.
-- **Expected Result:** Ride status changes to IN_PROGRESS.
+  1. Select Complete.
+- **Expected Result:** Ride status changes to completed.
 
-### TC-29 — Complete Trip
-- **Requirement:** FR-12
+### TC-27 — Reject Invalid Trip Status Order
+- **Requirement:** FR-DRI-04
 - **Priority:** Must
-- **Preconditions:** Ride status is IN_PROGRESS.
+- **Preconditions:** Ride has not reached the required previous status.
 - **Steps:**
-  1. Driver selects Complete.
-- **Expected Result:** Ride status changes to COMPLETED.
-
-### TC-30 — Reject Invalid Trip Transition
-- **Requirement:** FR-12
-- **Priority:** Must
-- **Preconditions:** Ride is in an invalid state for the requested transition.
-- **Steps:**
-  1. Attempt to complete a ride that has not started.
+  1. Attempt to complete a ride before starting it.
 - **Expected Result:** Invalid status transition is rejected.
 
-## 6. Fare and Matching Engines
+## 6. Fare Calculation and Surge
 
-### TC-31 — Fare Calculation with Valid Inputs
-- **Requirement:** FR-13
-- **Priority:** Must
-- **Preconditions:** Fare engine is compiled and configured.
-- **Steps:**
-  1. Provide valid distance, duration, base fare, per-km rate, and per-minute rate.
-  2. Execute fare calculation.
-- **Expected Result:** Engine returns the calculated fare.
-
-### TC-32 — Fare Calculation with Surge
-- **Requirement:** FR-13
-- **Priority:** Must
-- **Preconditions:** Surge parameter is configured.
-- **Steps:**
-  1. Provide valid trip inputs and a surge value.
-  2. Execute fare calculation.
-- **Expected Result:** Fare reflects the configured surge parameter.
-
-### TC-33 — Invalid Fare Input
-- **Requirement:** FR-13
+### TC-28 — Fare Calculation with Valid Inputs
+- **Requirement:** FR-FARE-01
 - **Priority:** Must
 - **Preconditions:** Fare engine is available.
 - **Steps:**
-  1. Provide invalid or negative distance, duration, or rate values.
+  1. Enter valid distance, duration, base fare, rates, and surge.
   2. Execute fare calculation.
-- **Expected Result:** Invalid input is rejected safely.
+- **Expected Result:** Fare is calculated using the SRS formula and rounded to two decimal places.
 
-### TC-34 — Match Driver Within 5 km
-- **Requirement:** FR-14
+### TC-29 — Read Fare Rules from Database
+- **Requirement:** FR-FARE-02
 - **Priority:** Must
-- **Preconditions:** An available driver is within the 5 km radius.
+- **Preconditions:** Fare rules exist in the database.
 - **Steps:**
-  1. Request a ride.
-  2. Run driver matching.
-- **Expected Result:** Eligible nearby driver can be selected.
+  1. Request a fare estimate.
+  2. Inspect the fare parameters used.
+- **Expected Result:** Fare engine uses values from the fare_rules table, including the specified default values when applicable.
 
-### TC-35 — Exclude Driver Outside 5 km
-- **Requirement:** FR-14
+### TC-30 — Reject Negative Fare Inputs
+- **Requirement:** FR-FARE-03
 - **Priority:** Must
-- **Preconditions:** Driver is outside the 5 km radius.
+- **Preconditions:** Fare engine is available.
 - **Steps:**
-  1. Request a ride.
-  2. Run matching with the outside driver.
-- **Expected Result:** Outside driver is excluded from eligible matches.
+  1. Provide negative distance, duration, or rates.
+  2. Execute fare calculation.
+- **Expected Result:** Invalid input is rejected with an error.
 
-### TC-36 — Matching Uses Driver Rating
-- **Requirement:** FR-14
+### TC-31 — Reject Non-Numeric Fare Inputs
+- **Requirement:** FR-FARE-04
+- **Priority:** Must
+- **Preconditions:** Fare engine is available.
+- **Steps:**
+  1. Provide non-numeric, NaN, or infinite input.
+  2. Execute fare calculation.
+- **Expected Result:** Invalid input is rejected.
+
+### TC-32 — Display Fare Components
+- **Requirement:** FR-FARE-05
+- **Priority:** Should
+- **Preconditions:** Fare estimate is available.
+- **Steps:**
+  1. Request the fare breakdown.
+- **Expected Result:** Base, distance, time, and surge components are returned.
+
+### TC-33 — Preserve Final Fare
+- **Requirement:** FR-FARE-06
+- **Priority:** Should
+- **Preconditions:** A ride has an accepted fare estimate.
+- **Steps:**
+  1. Complete the ride without changing the drop-off location.
+  2. Compare the final fare with the original estimate.
+- **Expected Result:** Final fare equals the original estimate.
+
+### TC-34 — Validate Surge Multiplier
+- **Requirement:** FR-SURGE-01
+- **Priority:** Must
+- **Preconditions:** Fare engine is available.
+- **Steps:**
+  1. Test surge values below 1.0 and above 5.0.
+  2. Test values at 1.0 and 5.0.
+- **Expected Result:** Values outside the allowed range are rejected; boundary values are accepted.
+
+### TC-35 — Verify Fare Rule Change Restriction
+- **Requirement:** FR-SURGE-02
+- **Priority:** Won't
+- **Preconditions:** Version 1.0 administration interface is available.
+- **Steps:**
+  1. Inspect available fare-rule management functions.
+- **Expected Result:** Dynamic fare-rule changes are not provided in v1.0.
+
+### TC-36 — Display Surge Before Booking
+- **Requirement:** FR-SURGE-03
+- **Priority:** Should
+- **Preconditions:** Surge multiplier is above 1.0.
+- **Steps:**
+  1. Request a fare estimate.
+  2. Review the booking confirmation screen.
+- **Expected Result:** Passenger can see the surge multiplier before confirming the booking.
+
+## 7. Driver Matching Engine
+
+### TC-37 — Filter Available Drivers
+- **Requirement:** FR-MATCH-01
+- **Priority:** Must
+- **Preconditions:** Online and offline driver records exist.
+- **Steps:**
+  1. Run the matching engine.
+- **Expected Result:** Only online drivers who are not currently on a ride are considered.
+
+### TC-38 — Calculate Driver Distance
+- **Requirement:** FR-MATCH-02
+- **Priority:** Must
+- **Preconditions:** Valid driver and pickup coordinates exist.
+- **Steps:**
+  1. Run the matching engine.
+  2. Inspect calculated distance.
+- **Expected Result:** Distance is calculated using Haversine distance.
+
+### TC-39 — Exclude Drivers Outside 5 km
+- **Requirement:** FR-MATCH-03
+- **Priority:** Must
+- **Preconditions:** Drivers exist inside and outside the 5 km radius.
+- **Steps:**
+  1. Run driver matching.
+- **Expected Result:** Drivers more than 5 km away are excluded.
+
+### TC-40 — Calculate Driver Matching Score
+- **Requirement:** FR-MATCH-04
 - **Priority:** Must
 - **Preconditions:** Multiple eligible drivers have different ratings.
 - **Steps:**
-  1. Run matching with the eligible drivers.
-  2. Review matching results.
-- **Expected Result:** Driver rating contributes to the matching score.
+  1. Run matching.
+  2. Inspect calculated scores.
+- **Expected Result:** Scores follow the specified SRS formula and the lowest score wins.
 
-### TC-37 — No Eligible Driver
-- **Requirement:** FR-14
+### TC-41 — Handle Drivers Without Ratings
+- **Requirement:** FR-MATCH-04
 - **Priority:** Must
-- **Preconditions:** No available driver is within 5 km.
+- **Preconditions:** An eligible driver has no rating.
 - **Steps:**
-  1. Request a ride.
-  2. Run matching.
-- **Expected Result:** No ineligible driver is assigned.
+  1. Run matching.
+  2. Inspect the driver's matching score.
+- **Expected Result:** Driver is treated as having a rating of 5.0.
 
-## 7. Administration
+### TC-42 — Resolve Matching Score Ties
+- **Requirement:** FR-MATCH-05
+- **Priority:** Must
+- **Preconditions:** Two eligible drivers have equal scores.
+- **Steps:**
+  1. Run matching with equal-score drivers.
+- **Expected Result:** The closer driver wins; if distances are equal, the lower driver ID wins.
 
-### TC-38 — View Total Users
-- **Requirement:** FR-15
+### TC-43 — Return Driver ETA
+- **Requirement:** FR-MATCH-07
+- **Priority:** Should
+- **Preconditions:** An eligible driver is available.
+- **Steps:**
+  1. Run matching.
+  2. Inspect the returned ETA.
+- **Expected Result:** ETA is returned in whole minutes using the specified average city speed, with a minimum of one minute.
+
+### TC-44 — Handle Invalid Driver Records
+- **Requirement:** FR-MATCH-08
+- **Priority:** Must
+- **Preconditions:** Driver records include invalid coordinates or malformed data.
+- **Steps:**
+  1. Run matching.
+- **Expected Result:** Invalid records are skipped without crashing the matcher.
+
+## 8. Administration
+
+### TC-45 — View Admin Dashboard Statistics
+- **Requirement:** FR-ADM-01
 - **Priority:** Must
 - **Preconditions:** Administrator is authenticated.
 - **Steps:**
   1. Open admin dashboard.
-- **Expected Result:** Total user count is displayed.
+- **Expected Result:** Total users, online drivers, active rides, and revenue are displayed.
 
-### TC-39 — View Online Drivers
-- **Requirement:** FR-15
-- **Priority:** Must
+### TC-46 — Suspend or Reactivate User
+- **Requirement:** FR-ADM-02
+- **Priority:** Should
 - **Preconditions:** Administrator is authenticated.
 - **Steps:**
-  1. Open admin dashboard.
-- **Expected Result:** Online driver count is displayed.
+  1. Open user management.
+  2. Select a user.
+  3. Suspend and then reactivate the user.
+- **Expected Result:** User status changes correctly.
 
-### TC-40 — View Active Trips
-- **Requirement:** FR-15
+### TC-47 — Store Ride Information
+- **Requirement:** FR-ADM-03
 - **Priority:** Must
-- **Preconditions:** Active trips exist.
+- **Preconditions:** A ride has been created.
 - **Steps:**
-  1. Open admin dashboard.
-- **Expected Result:** Active trip count is displayed.
+  1. Complete the ride.
+  2. Inspect its database record.
+- **Expected Result:** Ride record contains its times, pickup, drop-off, and fare.
 
-### TC-41 — View Cumulative Revenue
-- **Requirement:** FR-15
+## 9. Non-Functional Requirements
+
+### TC-48 — Security, Performance, Reliability, and Portability
+- **Requirement:** NFR-PERF-01, NFR-PERF-02, NFR-SEC-02, NFR-SEC-03, NFR-SEC-04, NFR-REL-01, NFR-REL-02, NFR-PORT-01, NFR-PORT-02
 - **Priority:** Must
-- **Preconditions:** Completed trips with recorded fares exist.
+- **Preconditions:** Application and engine programs are available.
 - **Steps:**
-  1. Open admin dashboard.
-- **Expected Result:** Cumulative revenue is displayed based on recorded trip data.
+  1. Measure fare API response time.
+  2. Test matcher performance with 1,000 online drivers.
+  3. Inspect shell argument handling.
+  4. Inspect SQL queries for prepared statements.
+  5. Test role-based API access.
+  6. Repeat identical engine calculations.
+  7. Run engine unit tests.
+  8. Build the programs using the documented build commands.
+  9. Run the application in the supported environment.
+- **Expected Result:**
+  - Fare API responds in under 1 second.
+  - Matcher returns a result in under 500 milliseconds for 1,000 online drivers.
+  - Engine arguments are handled using escapeshellarg().
+  - SQL queries use prepared statements.
+  - Unauthorized roles receive HTTP 403 where required.
+  - Identical inputs produce identical outputs.
+  - All engine unit tests pass before an engine change is merged.
+  - Programs build using the documented build scripts.
+  - Application runs on the supported Windows/Linux environment.
 
-### TC-42 — Activate Passenger Account
-- **Requirement:** FR-16
-- **Priority:** Must
-- **Preconditions:** Administrator is authenticated and a passenger account is suspended.
-- **Steps:**
-  1. Open passenger account management.
-  2. Select the suspended account.
-  3. Activate the account.
-- **Expected Result:** Passenger account becomes active.
-
-### TC-43 — Suspend Passenger Account
-- **Requirement:** FR-16
-- **Priority:** Must
-- **Preconditions:** Administrator is authenticated and passenger account is active.
-- **Steps:**
-  1. Open passenger account management.
-  2. Select the account.
-  3. Suspend the account.
-- **Expected Result:** Passenger account becomes suspended.
-
-### TC-44 — Activate Driver Account
-- **Requirement:** FR-16
-- **Priority:** Must
-- **Preconditions:** Administrator is authenticated and a driver account is suspended.
-- **Steps:**
-  1. Open driver account management.
-  2. Select the account.
-  3. Activate the account.
-- **Expected Result:** Driver account becomes active.
-
-### TC-45 — Suspend Driver Account
-- **Requirement:** FR-16
-- **Priority:** Must
-- **Preconditions:** Administrator is authenticated and driver account is active.
-- **Steps:**
-  1. Open driver account management.
-  2. Select the account.
-  3. Suspend the account.
-- **Expected Result:** Driver account becomes suspended.
-
-## 8. Non-Functional Requirements
-
-### TC-46 — Password Hashing
-- **Requirement:** NFR-02
-- **Priority:** Must
-- **Preconditions:** Registration is available.
-- **Steps:**
-  1. Register an account.
-  2. Inspect the stored password field in the test database.
-- **Expected Result:** Password is stored using PASSWORD_BCRYPT hashing, not as plaintext.
-
-### TC-47 — SQL Injection Protection
-- **Requirement:** NFR-02
-- **Priority:** Must
-- **Preconditions:** Authentication and database operations are available.
-- **Steps:**
-  1. Submit SQL injection-style input in a login or search field.
-  2. Observe the result.
-- **Expected Result:** Input does not execute unintended SQL commands. Database queries use PDO prepared statements.
-
-### TC-48 — JSON API and Performance
-- **Requirement:** NFR-01, NFR-02, NFR-03
-- **Priority:** Must
-- **Preconditions:** Backend API and compiled engine binaries are available.
-- **Steps:**
-  1. Send a valid API request.
-  2. Inspect the response format.
-  3. Measure C/C++ calculation execution time.
-  4. Verify shell arguments are safely handled.
-- **Expected Result:** API returns JSON over HTTP, C/C++ calculations execute in under 100 ms per request, and shell arguments are sanitized using escapeshellarg().
-
-## 9. Test Case Summary
+## 10. Test Case Summary
 
 | Test Area | Test Case IDs | Total |
 |---|---|---:|
-| Authentication and Account Management | TC-01 to TC-10 | 10 |
-| Passenger Module | TC-11 to TC-22 | 12 |
-| Driver Module | TC-23 to TC-30 | 8 |
-| Fare and Matching Engines | TC-31 to TC-37 | 7 |
-| Administration | TC-38 to TC-45 | 8 |
-| Non-Functional Requirements | TC-46 to TC-48 | 3 |
+| Authentication | TC-01 to TC-06 | 6 |
+| Passenger Module | TC-07 to TC-20 | 14 |
+| Driver Module | TC-21 to TC-27 | 7 |
+| Fare and Surge | TC-28 to TC-36 | 9 |
+| Driver Matching | TC-37 to TC-44 | 8 |
+| Administration | TC-45 to TC-47 | 3 |
+| Non-Functional Requirements | TC-48 | 1 |
 | **Total** | **TC-01 to TC-48** | **48** |
 
-## 10. Test Execution Record
+## 11. Test Execution Record
 
-The following fields should be completed during actual test execution.
+The following fields must be completed during actual test execution.
 
 | Test Case ID | Actual Result | Status | Defect ID |
 |---|---|---|---|
@@ -481,9 +494,10 @@ The following fields should be completed during actual test execution.
 
 **Status values:** Not Run, Pass, Fail, Blocked.
 
-## 11. Notes
+## 12. Notes
 
-- These test cases are based on the Jaben SRS.
+- All requirement IDs are based on `docs/SRS.md` version 1.0.
 - Test execution results must be recorded after implementation.
 - Failed test cases should be reported to the responsible developer.
 - Regression testing should be performed after defect fixes.
+- Requirements traceability should be maintained when the SRS changes.
