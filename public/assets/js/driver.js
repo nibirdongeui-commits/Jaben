@@ -27,7 +27,7 @@ const STATUS_TEXT = {
 const DHAKA = [23.7808, 90.4071];
 const map = L.map('map').setView(DHAKA, 13);
 // Same tiles as the passenger page (CARTO Voyager on OpenStreetMap data, see THIRD_PARTY.md).
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5kh3_1_3cfa2b04fe8c8073da972a92', {
     subdomains: 'abcd',
     maxNativeZoom: 18,
     maxZoom: 20,
