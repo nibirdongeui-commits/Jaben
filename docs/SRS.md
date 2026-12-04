@@ -5,6 +5,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-03 | Nafez | Baseline after requirements review |
+| 1.1 | 2026-12-04 | Nibir | CR-01: admin can change fare rates (FR-SURGE-02 now Should, new FR-ADM-04, FR-ADM-05). See docs/change-requests/CR-01-fare-rules.md |
 
 ## 1. Introduction
 
@@ -244,7 +245,7 @@ Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Dr
 | FR-FARE-05 | The fare estimate should return the base, distance, time, and surge components for display. | INT-02 | Should |
 | FR-FARE-06 | The final fare of a completed ride should equal the estimate shown at booking. | INT-09 | Should |
 | FR-SURGE-01 | The surge multiplier shall be between 1.0 and 5.0 inclusive. Other values shall be rejected. | DA-02, PROTO | Must |
-| FR-SURGE-02 | Changing fare rules, including surge, is out of scope for v1.0 and requires change request CR-01. | DA-02 | Won't |
+| FR-SURGE-02 | The admin should be able to change the fare rules, including surge (added by CR-01 in v1.1). | DA-02, CR-01 | Should |
 | FR-SURGE-03 | When surge is above 1.0, the passenger should see the multiplier before confirming the booking. | DA-02 | Should |
 
 #### 3.2.5 Driver Matching
@@ -267,6 +268,8 @@ Note: FR-DRI-02 is omitted because its behavior duplicates FR-MATCH-01 in the Dr
 | FR-ADM-01 | The admin dashboard shall display total users, online drivers, active rides, and revenue. | Domain | Must |
 | FR-ADM-02 | The admin should be able to suspend or reactivate a user. | Domain | Should |
 | FR-ADM-03 | The system shall store every ride with its times, pickup, drop-off, and fare. | INT-08 | Must |
+| FR-ADM-04 | The admin should be able to save new base, per-km, per-minute and surge rates. Each save adds a new `fare_rules` row and the newest row is used for new estimates (CR-01). | CR-01 | Should |
+| FR-ADM-05 | The system shall reject fare rates outside these ranges: base 0 to 1000, per-km 0 to 500, per-minute 0 to 100, surge 1.0 to 5.0 (CR-01). | CR-01 | Must |
 
 ### 3.3 Non-Functional Requirements
 
@@ -389,7 +392,7 @@ The following features are not included in the first release:
 - Real GPS tracking.
 - Public-server deployment.
 - Sharing trips with friends.
-- Dynamic fare-rule changes through the admin interface.
+- ~~Dynamic fare-rule changes through the admin interface.~~ Moved into scope in v1.1 by CR-01.
 
 These features may be considered for future versions through the change request process.
 
