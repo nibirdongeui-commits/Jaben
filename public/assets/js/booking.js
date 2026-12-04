@@ -125,6 +125,7 @@ el('book-btn').addEventListener('click', async () => {
     el('driver-eta').textContent = d.eta_min;
     el('driver-box').classList.remove('d-none');
     showAlert('alert', 'Ride booked! Fare ' + money(result.data.estimated_fare), 'success');
-    // Day 4: the trip status page (trip.html) takes over from here.
+    // Day 4: the trip panel takes over from here (trip.js).
+    startTrip(result.data.ride_id);
 });
  

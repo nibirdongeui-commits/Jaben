@@ -35,85 +35,143 @@
 
         <!-- Booking panel -->
         <aside class="jb-panel">
-            <h1 class="jb-panel-title">Where to?</h1>
-            <p class="jb-hint mb-0">Choose your trip on the map.</p>
+            <h1 id="panel-title" class="jb-panel-title">Where to?</h1>
+            <p id="panel-hint" class="jb-hint mb-0">Choose your trip on the map.</p>
 
-            <ol class="jb-steps">
-                <li><b>1</b> Pickup</li>
-                <li><b>2</b> Drop-off</li>
-                <li><b>3</b> Book</li>
-            </ol>
+            <!-- Booking (hidden while a trip is active) -->
+            <div id="book-section">
+                <ol class="jb-steps">
+                    <li><b>1</b> Pickup</li>
+                    <li><b>2</b> Drop-off</li>
+                    <li><b>3</b> Book</li>
+                </ol>
 
-            <div id="alert" class="alert d-none" role="alert"></div>
+                <div id="alert" class="alert d-none" role="alert"></div>
 
-            <div class="jb-route">
-                <div class="jb-route-row">
-                    <span class="jb-route-dot" aria-hidden="true"></span>
-                    <div>
-                        <span class="jb-route-label">Pickup</span>
-                        <span id="pickup-text" class="jb-route-value jb-hint">click the map</span>
-                    </div>
-                </div>
-                <div class="jb-route-row">
-                    <span class="jb-route-dot is-drop" aria-hidden="true"></span>
-                    <div>
-                        <span class="jb-route-label">Drop-off</span>
-                        <span id="dropoff-text" class="jb-route-value jb-hint">click the map again</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fare estimate and breakdown (FR-PAS-02, FR-PAS-03) -->
-            <div id="fare-box" class="d-none">
-                <div class="jb-fare">
-                    <p class="jb-section-label mb-2">Fare estimate</p>
-                    <table class="table table-sm">
-                        <tr><td>Distance</td><td class="text-end" id="fare-distance"></td></tr>
-                        <tr><td>Time</td><td class="text-end" id="fare-time"></td></tr>
-                        <tr><td>Base</td><td class="text-end" id="fare-base"></td></tr>
-                        <tr><td>Distance charge</td><td class="text-end" id="fare-distance-part"></td></tr>
-                        <tr><td>Time charge</td><td class="text-end" id="fare-time-part"></td></tr>
-                        <tr><td id="fare-surge-label">Surge x1.0</td><td class="text-end" id="fare-surge-part"></td></tr>
-                    </table>
-                    <p id="surge-warning" class="jb-surge d-none">Busy time: prices are higher right now.</p>
-                    <p class="jb-fare-totalrow">
-                        <span>Total</span>
-                        <span class="jb-fare-total" id="fare-total"></span>
-                    </p>
-                </div>
-            </div>
-
-            <div class="d-grid gap-2">
-                <button id="book-btn" class="btn btn-success btn-lg-tall" disabled>Book ride</button>
-                <button id="clear-btn" class="btn btn-outline-secondary">Clear points</button>
-            </div>
-
-            <div id="searching" class="jb-searching text-center my-3 d-none">
-                <div class="spinner-border" role="status"></div>
-                <p class="mt-2 mb-0">Finding a driver...</p>
-            </div>
-
-            <!-- Matched driver (FR-PAS-05) -->
-            <div id="driver-box" class="card jb-driver mt-3 d-none">
-                <div class="card-body">
-                    <div class="jb-driver-head">
-                        <span class="jb-driver-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
-                        </span>
+                <div class="jb-route">
+                    <div class="jb-route-row">
+                        <span class="jb-route-dot" aria-hidden="true"></span>
                         <div>
-                            <h2 class="jb-badge mb-1">Driver assigned</h2>
-                            <p class="mb-0"><strong id="driver-name"></strong> <span id="driver-rating"></span></p>
+                            <span class="jb-route-label">Pickup</span>
+                            <span id="pickup-text" class="jb-route-value jb-hint">click the map</span>
                         </div>
                     </div>
-                    <p class="mb-2"><span id="driver-vehicle"></span> &middot; Plate <span class="jb-plate"><span id="driver-plate"></span></span></p>
-                    <p class="jb-eta mb-0">Arrives in about <span id="driver-eta"></span> min</p>
+                    <div class="jb-route-row">
+                        <span class="jb-route-dot is-drop" aria-hidden="true"></span>
+                        <div>
+                            <span class="jb-route-label">Drop-off</span>
+                            <span id="dropoff-text" class="jb-route-value jb-hint">click the map again</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fare estimate and breakdown (FR-PAS-02, FR-PAS-03) -->
+                <div id="fare-box" class="d-none">
+                    <div class="jb-fare">
+                        <p class="jb-section-label mb-2">Fare estimate</p>
+                        <table class="table table-sm">
+                            <tr><td>Distance</td><td class="text-end" id="fare-distance"></td></tr>
+                            <tr><td>Time</td><td class="text-end" id="fare-time"></td></tr>
+                            <tr><td>Base</td><td class="text-end" id="fare-base"></td></tr>
+                            <tr><td>Distance charge</td><td class="text-end" id="fare-distance-part"></td></tr>
+                            <tr><td>Time charge</td><td class="text-end" id="fare-time-part"></td></tr>
+                            <tr><td id="fare-surge-label">Surge x1.0</td><td class="text-end" id="fare-surge-part"></td></tr>
+                        </table>
+                        <p id="surge-warning" class="jb-surge d-none">Busy time: prices are higher right now.</p>
+                        <p class="jb-fare-totalrow">
+                            <span>Total</span>
+                            <span class="jb-fare-total" id="fare-total"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button id="book-btn" class="btn btn-success btn-lg-tall" disabled>Book ride</button>
+                    <button id="clear-btn" class="btn btn-outline-secondary">Clear points</button>
+                </div>
+
+                <div id="searching" class="jb-searching text-center my-3 d-none">
+                    <div class="spinner-border" role="status"></div>
+                    <p class="mt-2 mb-0">Finding a driver...</p>
+                </div>
+
+                <!-- Matched driver (FR-PAS-05) -->
+                <div id="driver-box" class="card jb-driver mt-3 d-none">
+                    <div class="card-body">
+                        <div class="jb-driver-head">
+                            <span class="jb-driver-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+                            </span>
+                            <div>
+                                <h2 class="jb-badge mb-1">Driver assigned</h2>
+                                <p class="mb-0"><strong id="driver-name"></strong> <span id="driver-rating"></span></p>
+                            </div>
+                        </div>
+                        <p class="mb-2"><span id="driver-vehicle"></span> &middot; Plate <span class="jb-plate"><span id="driver-plate"></span></span></p>
+                        <p class="jb-eta mb-0">Arrives in about <span id="driver-eta"></span> min</p>
+                    </div>
                 </div>
             </div>
+
+            <!-- Trip status (FR-PAS-05 to FR-PAS-08): shown after booking, refreshed every 3 s -->
+            <section id="trip-box" class="jb-trip d-none" aria-live="polite">
+                <p class="jb-section-label mb-2">Trip <span id="trip-id"></span></p>
+                <ol class="jb-trip-steps">
+                    <li data-step="MATCHED">Driver on the way</li>
+                    <li data-step="DRIVER_ARRIVED">Driver arrived</li>
+                    <li data-step="IN_PROGRESS">On the trip</li>
+                    <li data-step="COMPLETED">Arrived</li>
+                </ol>
+                <p id="trip-status-text" class="jb-trip-status"></p>
+
+                <div id="trip-driver" class="card jb-driver mb-3 d-none">
+                    <div class="card-body">
+                        <p class="mb-1"><strong id="trip-driver-name"></strong> <span id="trip-driver-rating"></span></p>
+                        <p class="mb-0"><span id="trip-driver-vehicle"></span> &middot; Plate <span class="jb-plate"><span id="trip-driver-plate"></span></span></p>
+                    </div>
+                </div>
+
+                <div class="jb-route mb-3">
+                    <div class="jb-route-row">
+                        <span class="jb-route-dot" aria-hidden="true"></span>
+                        <div><span class="jb-route-label">Pickup</span><span id="trip-pickup" class="jb-route-value"></span></div>
+                    </div>
+                    <div class="jb-route-row">
+                        <span class="jb-route-dot is-drop" aria-hidden="true"></span>
+                        <div><span class="jb-route-label">Drop-off</span><span id="trip-dropoff" class="jb-route-value"></span></div>
+                    </div>
+                </div>
+
+                <p class="jb-fare-totalrow">
+                    <span id="trip-fare-label">Estimated fare</span>
+                    <span class="jb-fare-total" id="trip-fare"></span>
+                </p>
+
+                <!-- FR-PAS-07: only before the driver arrives -->
+                <button id="cancel-btn" class="btn btn-outline-danger w-100 d-none">Cancel ride</button>
+
+                <!-- FR-PAS-08: rating after the trip is completed -->
+                <form id="rating-form" class="jb-rating d-none">
+                    <p class="jb-section-label mb-2">Rate your driver</p>
+                    <div class="jb-stars" role="radiogroup" aria-label="Rating from 1 to 5">
+                        <button type="button" data-score="1" aria-label="1 star">★</button>
+                        <button type="button" data-score="2" aria-label="2 stars">★</button>
+                        <button type="button" data-score="3" aria-label="3 stars">★</button>
+                        <button type="button" data-score="4" aria-label="4 stars">★</button>
+                        <button type="button" data-score="5" aria-label="5 stars">★</button>
+                    </div>
+                    <textarea id="rating-comment" class="form-control mb-2" rows="2" maxlength="255" placeholder="Comment (optional)"></textarea>
+                    <button id="rating-btn" type="submit" class="btn btn-success w-100" disabled>Send rating</button>
+                </form>
+
+                <button id="new-ride-btn" class="btn btn-success w-100 mt-2 d-none">Book another ride</button>
+            </section>
         </aside>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../assets/js/api.js"></script>
     <script src="../assets/js/booking.js"></script>
+    <script src="../assets/js/trip.js"></script>
 </body>
 </html>

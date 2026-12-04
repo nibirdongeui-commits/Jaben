@@ -651,3 +651,105 @@ a:hover {
     font-size: 1.8rem;
     font-weight: 700;
 }
+
+/* ---------- Day 4: trip panel (passenger) ---------- */
+.jb-trip-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+.jb-trip-steps li {
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: var(--jb-radius-sm);
+    background: var(--jb-bg);
+    color: var(--jb-muted);
+    border: 1px solid var(--jb-border);
+}
+.jb-trip-steps li.is-done {
+    background: var(--jb-primary-soft);
+    color: var(--jb-primary-dark);
+    border-color: var(--jb-primary-soft);
+}
+.jb-trip-steps li.is-current {
+    background: var(--jb-primary);
+    color: #fff;
+    border-color: var(--jb-primary);
+    font-weight: 600;
+}
+.jb-trip-status {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.jb-trip.is-cancelled .jb-trip-status {
+    color: var(--jb-danger);
+}
+.jb-rating {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--jb-border);
+    border-radius: var(--jb-radius-sm);
+    background: var(--jb-surface);
+}
+.jb-stars {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.jb-stars button {
+    font-size: 28px;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: var(--jb-border);
+    padding: 0 2px;
+    cursor: pointer;
+}
+.jb-stars button.is-on {
+    color: var(--jb-warning);
+}
+.jb-car-marker {
+    font-size: 24px;
+    line-height: 30px;
+    text-align: center;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Day 4: driver dashboard ---------- */
+.jb-online {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    border: 1px solid var(--jb-border);
+    border-radius: var(--jb-radius-sm);
+    background: var(--jb-surface);
+    margin-bottom: 12px;
+}
+.jb-online .form-check-input {
+    width: 3em;
+    height: 1.5em;
+    cursor: pointer;
+}
+.jb-online-label {
+    font-weight: 600;
+}
+.jb-online-label.is-on {
+    color: var(--jb-primary);
+}
+.jb-ride-card {
+    border: 2px solid var(--jb-primary);
+    border-radius: var(--jb-radius);
+    padding: 16px;
+    background: var(--jb-surface);
+    box-shadow: var(--jb-shadow);
+}
+.jb-waiting {
+    text-align: center;
+    color: var(--jb-muted);
+    padding: 24px 8px;
+}
