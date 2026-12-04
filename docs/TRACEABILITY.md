@@ -56,7 +56,7 @@ It ensures that requirements are accounted for during design, development, and t
 | FR-FARE-05 | Return base, distance, time and surge components for display. | US-03 | Should | Unit / API test | Designed |
 | FR-FARE-06 | Keep the completed ride fare equal to the booking estimate. | US-02 | Should | Integration test | Designed |
 | FR-SURGE-01 | Restrict the surge multiplier to values between 1.0 and 5.0 inclusive. | US-02 | Must | Boundary / unit test | Designed |
-| FR-SURGE-02 | Keep fare-rule changes, including surge changes, out of v1.0 and require change request CR-01. | — | Won't | Scope inspection | Specified |
+| FR-SURGE-02 | Let the admin change fare rules, including surge (CR-01). | — | Should | API test TC-CR01-01, TC-CR01-02 | Implemented |
 | FR-SURGE-03 | Display the surge multiplier before booking confirmation when it is above 1.0. | US-03 | Should | UI / functional test | Designed |
 
 ### 2.5 Driver Matching Requirements
@@ -79,6 +79,8 @@ It ensures that requirements are accounted for during design, development, and t
 | FR-ADM-01 | Display total users, online drivers, active rides and revenue on the admin dashboard. | US-12 | Must | Functional test | Designed |
 | FR-ADM-02 | Allow the admin to suspend or reactivate a user. | US-13 | Should | Functional / authorization test | Designed |
 | FR-ADM-03 | Store each ride's times, pickup, drop-off and fare. | US-12 | Must | Database / integration test | Designed |
+| FR-ADM-04 | Save new fare rates as a new fare_rules row; the newest row is used (CR-01). | — | Should | API test TC-CR01-02, TC-CR01-03 | Implemented |
+| FR-ADM-05 | Reject fare rates outside the allowed ranges (CR-01). | — | Must | API test TC-CR01-04, boundary test | Implemented |
 
 ### 2.7 Non-Functional Requirements
 

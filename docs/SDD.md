@@ -5,9 +5,10 @@
 |---|---|---|---|
 | 0.1 | 2026-12-01 | Team | Early prototype design (tag v0.1-prototype) |
 | 1.0 | 2026-12-04 | Nafez | Design baseline assembled from docs/design/ |
+| 1.1 | 2026-12-04 | Nibir | CR-01 fare_rules endpoint; Day 4 API changes (ride_status without ride_id, current_ride returns driver + ride, update_status returns final_fare) |
 
 Layout based on IEEE 1016. This document is the entry point to the design; each section
-summarises one design file and links to it. Requirements: docs/SRS.md v1.0.
+summarises one design file and links to it. Requirements: docs/SRS.md v1.1.
 Traceability: docs/TRACEABILITY.md. Design review: docs/meetings/2026-12-04-design-review.md.
 
 ## Contents

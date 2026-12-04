@@ -79,7 +79,8 @@ Success 200 (no driver): `{ "ride_id": 12, "status": "CANCELLED", "driver": null
 Errors: 400 invalid input; 409 passenger already has an active ride; 500 engine error.
 
 ### GET `/passenger/ride_status.php?ride_id=12`  (FR-PAS-05, FR-PAS-06)
-Polled every 3 seconds by the trip page.
+Polled every 3 seconds by the trip page. `ride_id` is optional (v1.1): without it the passenger's newest ride is returned, or `data: null` with message "No rides yet". This lets the page resume a trip after a reload.
+The response also has `rated` (true or false) so the page knows whether to show the rating stars.
 Success 200: `{ "ride_id": 12, "status": "DRIVER_ARRIVED", "estimated_fare": 167.70, "final_fare": null, "driver": { ...same as above... } }`
 Errors: 404 ride not found or not this passenger's.
 
@@ -106,16 +107,17 @@ Error 400: coordinates out of range.
 
 ### GET `/driver/current_ride.php`  (US-10)
 Polled every 3 seconds by the driver dashboard.
-Success 200 with a ride: `{ "ride_id": 12, "status": "MATCHED", "pickup_address": "...", "dropoff_address": "...", "pickup_lat": ..., "pickup_lng": ..., "dropoff_lat": ..., "dropoff_lng": ..., "estimated_fare": 167.70, "passenger_name": "Arif Rahman" }`
-Success 200 without a ride: `data: null`.
+Changed in v1.1: the response also carries the driver's own state, so the dashboard needs one call.
+Success 200: `{ "driver": { "is_online": true, "lat": 23.78, "lng": 90.40, "rating_avg": 4.9 }, "ride": { "ride_id": 12, "status": "MATCHED", "passenger_name": "Arif Rahman", "pickup_address": "...", "dropoff_address": "...", "pickup_lat": ..., "pickup_lng": ..., "dropoff_lat": ..., "dropoff_lng": ..., "distance_km": 3.6, "duration_min": 11, "estimated_fare": 167.70 } }`
+Without an active ride, `ride` is `null`.
 
 ### POST `/driver/update_status.php`  (US-11, FR-PAS-06)
 Request: `{ "ride_id": 12, "status": "DRIVER_ARRIVED" }`.
 Only these changes are allowed (see `state-trip.md`):
 MATCHED → DRIVER_ARRIVED → IN_PROGRESS → COMPLETED. On COMPLETED the server sets
 `final_fare = estimated_fare` (FR-FARE-06) and `completed_at`.
-Success 200: `{ "ride_id": 12, "status": "IN_PROGRESS" }`
-Errors: 404 not this driver's ride; 409 "Illegal status change".
+Success 200: `{ "ride_id": 12, "status": "IN_PROGRESS", "final_fare": null }` (`final_fare` is set when the status is COMPLETED).
+Errors: 400 unknown status; 404 not this driver's ride; 409 "Illegal status change".
 
 ## 5. Admin  (role: admin)
 
@@ -134,8 +136,14 @@ Success 200: list of `{ "user_id", "full_name", "email", "role", "status" }`.
 Request: `{ "user_id": 3, "status": "suspended" }` (or `"active"`).
 Success 200: `{ "user_id": 3, "status": "suspended" }`. Errors: 400 bad status; 404; 409 admin cannot suspend themselves.
 
-### POST `/admin/fare_rules.php`  (CR-01, added Day 4)
-Defined in the CR-01 change request; not part of v1.0 baseline.
+### GET `/admin/fare_rules.php`  (CR-01, FR-ADM-04, added in v1.1)
+Success 200: `{ "current": { "rule_id": 2, "base_fare": 60, "per_km_rate": 25, "per_min_rate": 4, "surge_multiplier": 1.5, "updated_at": "..." }, "history": [ ...last 5 rows, newest first... ] }`
+
+### POST `/admin/fare_rules.php`  (CR-01, FR-ADM-04, FR-ADM-05, added in v1.1)
+Request: `{ "base_fare": 60, "per_km_rate": 25, "per_min_rate": 4, "surge_multiplier": 1.5 }`.
+Adds a new `fare_rules` row; new estimates use it at once.
+Success 201: same shape as GET (`current` is the new row).
+Errors: 400 a value is missing, not a number, or out of range (base 0 to 1000, per-km 0 to 500, per-minute 0 to 100, surge 1.0 to 5.0); 403 not an admin.
 
 ## 6. Endpoint summary
 | # | Method | Path | Role | Owner | Day |
@@ -154,3 +162,4 @@ Defined in the CR-01 change request; not part of v1.0 baseline.
 | 12 | POST | /driver/update_status.php | driver | Rakib | Fri |
 | 13 | GET | /admin/dashboard_stats.php | admin | Nafez | Thu |
 | 14 | GET/POST | /admin/manage_users.php | admin | Nafez | Thu |
+| 15 | GET/POST | /admin/fare_rules.php | admin | Nafez | Fri (CR-01) |
