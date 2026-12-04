@@ -55,6 +55,42 @@
             </div>
         </div>
 
+        <!-- Fare rates (CR-01, change request added on Day 4) -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h6">Fare rates <span class="badge text-bg-warning">CR-01</span></h2>
+                <p class="text-muted small mb-3">New rates apply to the next fare estimate. Old rates are kept as history.</p>
+                <form id="fare-form" class="row g-2 align-items-end">
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="fr-base">Base fare (৳)</label>
+                        <input id="fr-base" class="form-control" type="number" step="0.01" min="0" max="1000" required>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="fr-km">Per km (৳)</label>
+                        <input id="fr-km" class="form-control" type="number" step="0.01" min="0" max="500" required>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small" for="fr-min">Per minute (৳)</label>
+                        <input id="fr-min" class="form-control" type="number" step="0.01" min="0" max="100" required>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label small" for="fr-surge">Surge (1.0 to 5.0)</label>
+                        <input id="fr-surge" class="form-control" type="number" step="0.1" min="1" max="5" required>
+                    </div>
+                    <div class="col-12 col-md-2 d-grid">
+                        <button id="fare-save" type="submit" class="btn btn-success">Save rates</button>
+                    </div>
+                </form>
+                <p class="small text-muted mt-3 mb-1">Last changes</p>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>#</th><th>Base</th><th>Per km</th><th>Per min</th><th>Surge</th><th>Changed</th></tr></thead>
+                        <tbody id="fare-history"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <!-- Users table (FR-ADM-02) -->
         <div class="card shadow-sm">
             <div class="card-body">
@@ -78,5 +114,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="../assets/js/api.js"></script>
     <script src="admin.js"></script>
+    <script src="fare_rules.js"></script>
 </body>
 </html>
