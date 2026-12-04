@@ -1,145 +1,1317 @@
 {
   "info": {
-    "name": "Jaben API tests (Day 3)",
-    "description": "Run in order with the Collection Runner. Needs XAMPP running, the database imported from database/schema.sql, and the engine built. Change the baseUrl variable if your folder is not htdocs/Jaben.",
+    "name": "Jaben API tests (Day 3 + Day 4)",
+    "description": "Run in order with the Collection Runner on a fresh database (import database/schema.sql first). Needs XAMPP running and the engine built. Change the baseUrl variable if your folder is not htdocs/Jaben.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost/Jaben/api" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/Jaben/api"
+    },
+    {
+      "key": "ride_id",
+      "value": ""
+    },
+    {
+      "key": "ride2",
+      "value": ""
+    }
   ],
   "item": [
     {
       "name": "TC-AUTH-01 Login with wrong password gives 401",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"wrong\"}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"wrong\"}"
+        },
         "url": "{{baseUrl}}/auth/login.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 401', () => pm.response.to.have.status(401));",
-        "pm.test('success is false', () => pm.expect(pm.response.json().success).to.eql(false));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));",
+              "pm.test('success is false', () => pm.expect(pm.response.json().success).to.eql(false));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-AUTH-02 Estimate without login gives 401",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}"
+        },
         "url": "{{baseUrl}}/passenger/estimate_fare.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 401', () => pm.response.to.have.status(401));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-AUTH-03 Passenger login works",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"password\"}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"arif@jaben.com\",\"password\":\"password\"}"
+        },
         "url": "{{baseUrl}}/auth/login.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 200', () => pm.response.to.have.status(200));",
-        "pm.test('role is passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('role is passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-FARE-01 Estimate fare (Gulshan to Dhanmondi)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}"
+        },
         "url": "{{baseUrl}}/passenger/estimate_fare.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 200', () => pm.response.to.have.status(200));",
-        "const d = pm.response.json().data;",
-        "pm.test('distance is 3.6 km', () => pm.expect(d.distance_km).to.eql(3.6));",
-        "pm.test('fare is 167.70', () => pm.expect(d.estimated_fare).to.eql(167.7));",
-        "pm.test('parts add up', () => { const b = d.breakdown; pm.expect(Math.round((b.base + b.distance_part + b.time_part + b.surge_part) * 100) / 100).to.eql(d.estimated_fare); });"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json().data;",
+              "pm.test('distance is 3.6 km', () => pm.expect(d.distance_km).to.eql(3.6));",
+              "pm.test('fare is 167.70', () => pm.expect(d.estimated_fare).to.eql(167.7));",
+              "pm.test('parts add up', () => { const b = d.breakdown; pm.expect(Math.round((b.base + b.distance_part + b.time_part + b.surge_part) * 100) / 100).to.eql(d.estimated_fare); });"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-SEC-01 Bad coordinates are refused (no command injection)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"pickup_lat\":\"1; dir\",\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup_lat\":\"1; dir\",\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}"
+        },
         "url": "{{baseUrl}}/passenger/estimate_fare.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 400', () => pm.response.to.have.status(400));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-SEC-02 Passenger cannot open admin stats (403)",
-      "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard_stats.php" },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 403', () => pm.response.to.have.status(403));"
-      ]}}]
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/dashboard_stats.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-AUTH-04 Logout",
-      "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout.php" },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 200', () => pm.response.to.have.status(200));"
-      ]}}]
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-AUTH-05 After logout, estimate gives 401",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup_lat\":23.7808,\"pickup_lng\":90.4071,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935}"
+        },
         "url": "{{baseUrl}}/passenger/estimate_fare.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 401', () => pm.response.to.have.status(401));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-ADM-01 Admin login",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"email\":\"admin@jaben.com\",\"password\":\"password\"}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@jaben.com\",\"password\":\"password\"}"
+        },
         "url": "{{baseUrl}}/auth/login.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('role is admin', () => pm.expect(pm.response.json().data.role).to.eql('admin'));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('role is admin', () => pm.expect(pm.response.json().data.role).to.eql('admin'));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-ADM-02 Admin sees dashboard stats",
-      "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard_stats.php" },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 200', () => pm.response.to.have.status(200));",
-        "const d = pm.response.json().data;",
-        "pm.test('has 7 days of rides', () => pm.expect(d.rides_per_day.length).to.eql(7));",
-        "pm.test('has user count', () => pm.expect(d.total_users).to.be.above(0));"
-      ]}}]
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/dashboard_stats.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "const d = pm.response.json().data;",
+              "pm.test('has 7 days of rides', () => pm.expect(d.rides_per_day.length).to.eql(7));",
+              "pm.test('has user count', () => pm.expect(d.total_users).to.be.above(0));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-ADM-03 Admin cannot suspend self (409)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\"user_id\":1,\"status\":\"suspended\"}" },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\":1,\"status\":\"suspended\"}"
+        },
         "url": "{{baseUrl}}/admin/manage_users.php"
       },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 409', () => pm.response.to.have.status(409));"
-      ]}}]
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "TC-ADM-04 Logout admin",
-      "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout.php" },
-      "event": [{ "listen": "test", "script": { "exec": [
-        "pm.test('status is 200', () => pm.response.to.have.status(200));"
-      ]}}]
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Day 4: full ride, driver, cancel, rating, CR-01",
+      "item": [
+        {
+          "name": "Login as karim",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"karim@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as driver', () => pm.expect(pm.response.json().data.role).to.eql('driver'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-01 Driver goes online",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/toggle_online.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"is_online\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('online', () => pm.expect(pm.response.json().data.is_online).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-02 Driver sets location near Farmgate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_location.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lat\": 23.781, \"lng\": 90.401}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-03 Bad location refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_location.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lat\": \"abc\", \"lng\": 90.4}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout driver",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as arif",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"arif@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-01 Book a ride",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/book_ride.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup_lat\":23.7800,\"pickup_lng\":90.4000,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935,\"pickup_address\":\"Farmgate\",\"dropoff_address\":\"Dhanmondi 27\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('ride is MATCHED', () => pm.expect(pm.response.json().data.status).to.eql('MATCHED'));",
+                  "pm.collectionVariables.set('ride_id', pm.response.json().data.ride_id);",
+                  "pm.test('Karim is the driver', () => pm.expect(pm.response.json().data.driver.full_name).to.eql('Karim Uddin'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-02 Second booking refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/book_ride.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup_lat\":23.7800,\"pickup_lng\":90.4000,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935,\"pickup_address\":\"Farmgate\",\"dropoff_address\":\"Dhanmondi 27\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-03 Ride status shows MATCHED",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/passenger/ride_status.php?ride_id={{ride_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is MATCHED', () => pm.expect(pm.response.json().data.status).to.eql('MATCHED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-04 Rating before the trip ends is refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/rate_driver.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"score\":5}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout passenger",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as karim",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"karim@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as driver', () => pm.expect(pm.response.json().data.role).to.eql('driver'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-04 Driver sees the ride",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/driver/current_ride.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('same ride', () => pm.expect(pm.response.json().data.ride.ride_id).to.eql(pm.collectionVariables.get('ride_id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-05 Offline during a ride refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/toggle_online.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"is_online\": false}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-06 Skipping to COMPLETED refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_status.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"status\":\"COMPLETED\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-07 Arrived",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_status.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"status\":\"DRIVER_ARRIVED\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is DRIVER_ARRIVED', () => pm.expect(pm.response.json().data.status).to.eql('DRIVER_ARRIVED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-08 Start trip",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_status.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"status\":\"IN_PROGRESS\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is IN_PROGRESS', () => pm.expect(pm.response.json().data.status).to.eql('IN_PROGRESS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-DRV-09 Complete trip",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/driver/update_status.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"status\":\"COMPLETED\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is COMPLETED', () => pm.expect(pm.response.json().data.status).to.eql('COMPLETED'));",
+                  "pm.test('final fare set', () => pm.expect(pm.response.json().data.final_fare).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout driver",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as arif",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"arif@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-05 Ride status shows COMPLETED with final fare",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/passenger/ride_status.php?ride_id={{ride_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is COMPLETED', () => pm.expect(pm.response.json().data.status).to.eql('COMPLETED'));",
+                  "pm.test('final fare = estimate', () => pm.expect(pm.response.json().data.final_fare).to.eql(pm.response.json().data.estimated_fare));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-06 Score 7 refused (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/rate_driver.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"score\":7}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-07 Rate the driver 4 stars",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/rate_driver.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"score\":4,\"comment\":\"Good driver\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('new average returned', () => pm.expect(pm.response.json().data.new_rating_avg).to.be.within(1,5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-08 Rating twice refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/rate_driver.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride_id}},\"score\":5}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-09 Book again, then cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/book_ride.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup_lat\":23.7800,\"pickup_lng\":90.4000,\"dropoff_lat\":23.7509,\"dropoff_lng\":90.3935,\"pickup_address\":\"Farmgate\",\"dropoff_address\":\"Dhanmondi 27\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('ride2', pm.response.json().data.ride_id);",
+                  "pm.test('ride is MATCHED', () => pm.expect(pm.response.json().data.status).to.eql('MATCHED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-10 Cancel before driver arrives",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/cancel_ride.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride2}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ride is CANCELLED', () => pm.expect(pm.response.json().data.status).to.eql('CANCELLED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PAS-11 Cancel twice refused (409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/cancel_ride.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ride_id\":{{ride2}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-SEC-03 Passenger cannot use driver API (403)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/driver/current_ride.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout passenger",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as admin', () => pm.expect(pm.response.json().data.role).to.eql('admin'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-05 Revenue counts the completed ride",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/dashboard_stats.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('revenue above 0', () => pm.expect(pm.response.json().data.total_revenue).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-CR01-01 Read fare rates",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/fare_rules.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has current rates', () => pm.expect(pm.response.json().data.current.base_fare).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-CR01-02 Surge 6 refused (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/fare_rules.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"base_fare\": 50, \"per_km_rate\": 22, \"per_min_rate\": 3.5, \"surge_multiplier\": 6}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-CR01-03 Set surge to 1.5",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/fare_rules.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"base_fare\": 50, \"per_km_rate\": 22, \"per_min_rate\": 3.5, \"surge_multiplier\": 1.5}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as nadia",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"nadia@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as passenger', () => pm.expect(pm.response.json().data.role).to.eql('passenger'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-CR01-04 New estimate uses surge 1.5",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/passenger/estimate_fare.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pickup_lat\": 23.7808, \"pickup_lng\": 90.4071, \"dropoff_lat\": 23.7509, \"dropoff_lng\": 90.3935}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('surge is 1.5', () => pm.expect(pm.response.json().data.breakdown.surge).to.eql(1.5));",
+                  "pm.test('fare is 167.70 x 1.5 = 251.55', () => pm.expect(pm.response.json().data.estimated_fare).to.eql(251.55));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout nadia",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@jaben.com\", \"password\": \"password\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('logged in as admin', () => pm.expect(pm.response.json().data.role).to.eql('admin'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-CR01-05 Put the normal rates back",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/fare_rules.php",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"base_fare\": 50, \"per_km_rate\": 22, \"per_min_rate\": 3.5, \"surge_multiplier\": 1.0}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout.php"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
