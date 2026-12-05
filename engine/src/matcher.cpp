@@ -70,7 +70,10 @@ Match find_best_driver(double pickup_lat, double pickup_lng,
         if (!valid_coordinates(d.lat, d.lng)) continue;
 
         const double distance = haversine_km(pickup_lat, pickup_lng, d.lat, d.lng);
-        if (distance > radius_km) continue;
+        // FR-MATCH-03: a driver exactly on the radius is included. Two floating-point
+        // results of the same distance can differ in the last bit between compilers
+        // (found on a Windows MinGW build), so allow 1 mm of rounding.
+        if (distance > radius_km + RADIUS_TOLERANCE_KM) continue;
 
         const double score = match_score(distance, d.rating);
         // Ties: closer driver first, then lower id, so the result is always the same.

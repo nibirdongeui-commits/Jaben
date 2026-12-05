@@ -15,6 +15,7 @@ namespace jaben {
 
 constexpr double MAX_RADIUS_KM = 5.0;
 constexpr double AVG_CITY_SPEED_KMH = 20.0;
+constexpr double RADIUS_TOLERANCE_KM = 0.000001;  // 1 mm, for rounding only (FR-MATCH-03)
 
 struct Driver {
     int id;
