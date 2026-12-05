@@ -61,7 +61,10 @@ Jaben/
 1. Clone this repository into `C:\xampp\htdocs\Jaben`.
 2. Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
 3. Open `http://localhost/phpmyadmin`, go to **Import**, and execute `database/schema.sql`.
-4. Access the application at `http://localhost/Jaben/public/`.
+4. Build the engine once: double-click `engine\build.bat` (needs MinGW-w64, see `engine/README.md`). It must end with `31 passed, 0 failed`.
+5. Access the application at `http://localhost/Jaben/public/`. Demo accounts (password `password`): `arif@jaben.com` (passenger), `karim@jaben.com` (driver), `admin@jaben.com` (admin).
+
+How to use each page: `docs/USER_MANUAL.md`. Tests: `docs/TEST_REPORT.md`. Release notes: `docs/RELEASE_NOTES.md`. Course report: `docs/FINAL_REPORT.md`.
 
 ---
 
