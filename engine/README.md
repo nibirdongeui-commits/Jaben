@@ -4,8 +4,8 @@ Two small command-line programs that PHP calls for the compute-heavy work:
 
 | Program | Language | Requirement | What it does |
 | :--- | :--- | :--- | :--- |
-| `bin/fare_calculator.exe` | C | FR-13 | Calculates the estimated fare |
-| `bin/driver_matcher.exe` | C++ | FR-14 | Picks the best online driver within 5 km |
+| `bin/fare_calculator.exe` | C | FR-FARE-01 to 05 | Calculates the estimated fare |
+| `bin/driver_matcher.exe` | C++ | FR-MATCH-01 to 08 | Picks the best online driver within 5 km |
 
 Both print **one line of JSON** to stdout, as specified in `docs/SDD.md` section 4.
 
@@ -21,7 +21,7 @@ engine/
 │   ├── matcher.hpp / matcher.cpp# Haversine distance + matching rule (testable)
 │   └── driver_matcher.cpp       # command-line wrapper for PHP
 ├── tests/
-│   ├── test_engine.cpp          # 26 unit tests (see docs/ENGINE_TEST_REPORT.md)
+│   ├── test_engine.cpp          # 31 unit tests (see docs/ENGINE_TEST_REPORT.md)
 │   └── sample_drivers.csv       # sample input for driver_matcher
 ├── bin/                         # compiled .exe files used by PHP
 ├── build.bat                    # Windows: build + run tests
@@ -37,7 +37,7 @@ It compiles both programs into `engine\bin\`, runs all unit tests, and shows two
 
 **Linux / macOS:** `sh engine/build.sh`
 
-Expected test result: `26 passed, 0 failed`.
+Expected test result: `31 passed, 0 failed`.
 
 ---
 
