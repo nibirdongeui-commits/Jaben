@@ -37,7 +37,7 @@ if ($stmt->fetch()) {
 }
 
 // The server always calculates the price itself; a fare sent by the browser is ignored.
-$quote = quote_fare($pdo, $pickup, $dropoff);
+// Reject rides outside the supported service area. if (     !is_in_service_area($pickup[0], $pickup[1]) ||     !is_in_service_area($dropoff[0], $dropoff[1]) ) {     send_json(         false,         'Pickup or destination is outside the Jaben service area.',         null,         400     ); }  $quote = quote_fare($pdo, $pickup, $dropoff);
 if (isset($quote['error'])) {
     send_json(false, $quote['error'], null, 500);
 }
