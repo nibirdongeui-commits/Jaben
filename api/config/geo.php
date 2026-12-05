@@ -2,13 +2,13 @@
 declare(strict_types=1);
 
 /*
- * geo.php - coordinate helpers and service area validation.
+ * geo.php - Coordinate helpers and service area validation.
  */
 
 const EARTH_RADIUS_KM = 6371.0;
 const AVG_CITY_SPEED_KMH = 20.0;
 
-// Proposed Jaben service area: Dhaka and surrounding areas.
+// Jaben service area: Dhaka and surrounding areas.
 const SERVICE_MIN_LAT = 23.60;
 const SERVICE_MAX_LAT = 24.10;
 const SERVICE_MIN_LNG = 90.20;
@@ -68,10 +68,6 @@ function read_point(
     return [$lat, $lng];
 }
 
-/*
- * Check whether a location is inside
- * the supported Jaben service area.
- */
 function is_in_service_area(
     float $lat,
     float $lng
