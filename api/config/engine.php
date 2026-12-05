@@ -4,8 +4,8 @@ declare(strict_types=1);
 /*
  * engine.php - runs the C/C++ engine programs (docs/design/engine-design.md section 6).
  *
- * Every argument goes through escapeshellarg(), so no user input reaches
- * the shell unescaped (NFR-SEC-02). The program prints one line of JSON.
+ * The program is started without a shell (proc_open with an argument array),
+ * so no user input can reach a shell (NFR-SEC-02). The program prints one line of JSON.
  */
 
 function engine_program_path(string $program): string
@@ -26,19 +26,20 @@ function run_engine(string $program, array $args): array
         return ['error' => "Engine program $program not found. Run engine/build.bat (Windows) or engine/build.sh first."];
     }
 
-    $cmd = escapeshellarg($path);
-    foreach ($args as $arg) {
-        $cmd .= ' ' . escapeshellarg((string)$arg);
+    // The program and its arguments go to proc_open() as an array, so no shell
+    // (cmd.exe or sh) is used at all: user input can't be run as a command
+    // (NFR-SEC-02), and Windows quoting rules don't matter.
+    $command = array_merge([$path], array_map('strval', $args));
+    $pipes = [];
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) {
+        return ['error' => 'Could not start engine program ' . $program];
     }
-    if (PHP_OS_FAMILY === 'Windows') {
-        // cmd.exe removes the first and last quote of a command line,
-        // so the whole command gets one extra pair of quotes.
-        $cmd = '"' . $cmd . '"';
-    }
-
-    $output = [];
-    $exit_code = 0;
-    exec($cmd, $output, $exit_code);
+    $stdout = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    $exit_code = proc_close($process);
+    $output = [trim((string)$stdout)];
 
     $result = json_decode(implode('', $output), true);
     if (!is_array($result)) {
