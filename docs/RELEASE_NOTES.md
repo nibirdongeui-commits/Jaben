@@ -3,17 +3,17 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-05 | Nafez | Initial release notes |
-| 1.1 | 2026-12-06 | Nafez | Added integrated bug fixes and updated release verification status |
+| 1.1 | 2026-12-06 | Nafez | Integrated bug fixes and updated release verification status |
 
 **Project:** Jaben — Ride-Hailing Web Platform
 
-**Target Release:** v1.0
+**Target release:** v1.0
 
-**Target Branch:** main
+**Target branch:** main
 
-**Development Branch:** develop
+**Development branch:** develop
 
-**Release Status:** Pending final regression testing and project lead approval.
+**Release status:** Pending final regression testing and project lead approval.
 
 **Repository:** https://github.com/nibirdongeui-commits/Jaben
 
@@ -21,19 +21,9 @@
 
 Jaben is a ride-hailing web application designed for Dhaka and surrounding supported areas.
 
-The application connects passengers with available nearby drivers and provides transparent fare estimation before booking.
+The system connects passengers with available nearby drivers and provides transparent fare estimation before booking.
 
-The system includes:
-
-- Passenger booking interface.
-- Driver dashboard.
-- Administrator dashboard.
-- C-based fare calculation engine.
-- C++ driver matching engine.
-- PHP REST APIs.
-- MySQL database.
-- Interactive Leaflet maps.
-- Automated testing and continuous integration.
+The application includes a passenger interface, driver dashboard, administrator dashboard, C fare calculation engine, C++ driver matching engine, PHP APIs and MySQL database.
 
 ## 2. Development Milestones
 
@@ -44,65 +34,63 @@ The system includes:
 | sdd-v1.0 | Software Design Description baseline |
 | srs-v1.1 | Updated requirements for CR-01 |
 | sdd-v1.1 | Updated design for CR-01 |
-| v1.0 | Planned final application release |
+| v1.0 | Target final application release |
 
 ## 3. Features
 
-### 3.1 Passenger Features
+### 3.1 Passenger
 
 - Passenger registration and login.
-- Secure password hashing using bcrypt.
+- Password hashing using bcrypt.
 - Interactive pickup and drop-off selection.
 - Fare estimation before booking.
-- Detailed fare breakdown.
-- Automatic nearby driver matching.
+- Base, distance, time and surge fare breakdown in BDT.
+- Nearby driver matching within 5 km.
 - Driver name, vehicle, plate number, rating and ETA.
-- Passenger trip status monitoring.
+- Trip status monitoring.
 - Ride cancellation before pickup.
 - Driver rating from 1 to 5.
 - Service area validation.
-- Restricted map zoom and movement.
+- Restricted map movement and zoom.
 - Prevention of repeated world maps.
 - Prevention of unsupported international bookings.
-- Protection against outdated fare estimation responses.
+- Protection against stale fare responses.
 - Protection against repeated booking clicks while processing.
 - Passenger map locking during an active trip.
 
-### 3.2 Driver Features
+### 3.2 Driver
 
 - Driver registration and login.
 - Online and offline availability.
-- Driver location updates through the map.
-- Display assigned passenger rides.
-- View pickup and drop-off locations.
-- View estimated fare.
-- Update ride status in the correct order.
-- Prevent invalid ride status transitions.
-- Prevent going offline during an active ride.
+- Location updates using the map.
+- Assigned ride details.
+- Pickup and drop-off information.
+- Estimated fare information.
+- Ordered ride status transitions.
+- Prevention of invalid status transitions.
+- Prevention of going offline during an active ride.
 
-### 3.3 Administrator Features
+### 3.3 Administrator
 
-- Administrator login.
+- Administrator authentication.
 - Dashboard statistics.
 - Total registered users.
 - Online driver monitoring.
 - Active ride monitoring.
 - Revenue statistics.
-- Seven-day revenue chart.
+- Seven-day dashboard chart.
 - User suspension and reactivation.
-- Fare rate management.
-- Base fare configuration.
-- Per-kilometer rate configuration.
-- Per-minute rate configuration.
-- Surge multiplier configuration.
+- Base fare management.
+- Per-kilometer rate management.
+- Per-minute rate management.
+- Surge multiplier management.
 - Fare rule history.
 
 ### 3.4 Fare Calculation Engine
 
-- Implemented using C.
-- Configurable base fare.
-- Distance-based charges.
-- Time-based charges.
+- Implemented in C.
+- Configurable fare parameters.
+- Distance and time charges.
 - Surge multiplier.
 - Detailed fare breakdown.
 - Invalid input validation.
@@ -110,11 +98,11 @@ The system includes:
 
 ### 3.5 Driver Matching Engine
 
-- Implemented using C++.
+- Implemented in C++.
 - Haversine distance calculation.
 - Maximum 5 km pickup matching radius.
 - Distance and rating-based driver scoring.
-- Driver rating validation.
+- Rating validation.
 - Deterministic tie-breaking.
 - Estimated arrival time calculation.
 - Invalid driver record handling.
@@ -123,7 +111,7 @@ The system includes:
 
 CR-01 introduced administrator control over fare rules.
 
-The administrator can update:
+The administrator can change:
 
 - Base fare.
 - Per-kilometer rate.
@@ -132,38 +120,37 @@ The administrator can update:
 
 The newest saved fare rule is used for subsequent fare calculations.
 
-The change was implemented through PR #43 with related requirements, design updates and API regression tests.
+Implementation and related API tests were added through PR #43.
 
 ## 5. Bug Fixes and Improvements
 
 | Pull Request | Improvement |
 |---|---|
 | #37 | Corrected PHP response formatting and introduced shared API helpers |
-| #38 | Fixed negative-zero fare breakdown and driver rating validation |
+| #38 | Corrected negative-zero fare breakdown and driver rating validation |
 | #43 | Added administrator fare management and CR-01 tests |
 | #55 | Corrected missing CARTO configuration on the driver map |
-| #57 | Corrected Windows XAMPP engine execution using proc_open without shell execution |
-| #63 | Corrected floating-point tolerance at the 5 km driver matching boundary |
+| #57 | Corrected Windows engine execution using proc_open without a shell |
+| #63 | Corrected floating-point tolerance at the 5 km matching boundary |
 | #64 | Added service area validation and prevented repeated world maps |
 | #67 | Locked passenger map interaction during an active trip |
 
-### 5.1 Service Area Improvements — PR #64
+### 5.1 Service Area Improvements
 
-The previous booking implementation could accept unsupported international destinations and calculate unrealistic fares.
+The previous application could accept unsupported international destinations and calculate unrealistic fares.
 
-The correction introduced:
+PR #64 introduced:
 
-- Server-side pickup validation.
-- Server-side destination validation.
+- Server-side pickup and destination validation.
 - Frontend service area validation.
-- Valid geographical coordinate checks.
-- Restricted map movement.
-- Minimum and maximum zoom limits.
+- Geographical coordinate validation.
+- Map movement restrictions.
+- Zoom restrictions.
 - Disabled world map wrapping.
-- Protection against stale fare responses.
-- Protection against repeated booking clicks while processing.
+- Protection against outdated fare responses.
+- Protection against repeated booking clicks.
 
-The configured operating region is:
+Configured service area:
 
 | Boundary | Value |
 |---|---|
@@ -172,25 +159,21 @@ The configured operating region is:
 | Minimum longitude | 90.20 |
 | Maximum longitude | 90.65 |
 
-Both pickup and drop-off coordinates must be inside the supported region.
+Both pickup and destination must be within the configured region.
 
-The service area is a configured rectangular boundary rather than an official administrative boundary.
+The region is a rectangular operating boundary, not an official administrative boundary.
 
-Implementation was merged into develop through PR #64.
+PR #64 has been merged into develop. Final regression verification remains pending.
 
-Final regression verification is pending.
+### 5.2 Active Trip Map Protection
 
-### 5.2 Active Trip Map Protection — PR #67
+PR #67 restricts passenger map interaction during an active trip to prevent unintended changes to pickup and drop-off selections.
 
-Passenger map interaction is restricted during an active trip to prevent unintended changes to the selected pickup and destination.
-
-Implementation was merged into develop through PR #67.
-
-Final browser verification is pending.
+The implementation has been merged into develop. Final browser verification remains pending.
 
 ## 6. Quality Assurance
 
-### 6.1 Previous Automated Regression Results
+### 6.1 Previous Automated Results
 
 | Test Category | Passed | Failed |
 |---|---|---|
@@ -198,9 +181,9 @@ Final browser verification is pending.
 | PHP engine integration | 5/5 | 0 |
 | Postman API assertions | 77/77 | 0 |
 
-The Postman collection contains 53 API requests and 77 assertions.
+The Postman collection contains 53 requests and 77 assertions.
 
-These results were recorded during the previous Windows regression run.
+These results refer to the previous Windows regression run.
 
 ### 6.2 Previous Windows Performance Results
 
@@ -211,16 +194,16 @@ These results were recorded during the previous Windows regression run.
 | Fare calculator maximum | 33.9 ms |
 | Driver matcher average | 19.8 ms |
 | Driver matcher maximum | 28.3 ms |
-| API average response time | 65 ms |
+| API average response | 65 ms |
 | Postman execution duration | 8.95 seconds |
 
-### 6.3 Final Release Verification
+### 6.3 Final Verification
 
 | Verification Activity | Status |
 |---|---|
-| Previous engine regression | Passed |
-| Previous PHP integration tests | Passed |
-| Previous Postman regression | Passed |
+| Previous engine tests | Passed |
+| Previous integration tests | Passed |
+| Previous Postman tests | Passed |
 | Latest engine regression | Pending |
 | Latest API regression | Pending |
 | Original browser tests S1-S18 | Pending |
@@ -228,73 +211,50 @@ These results were recorded during the previous Windows regression run.
 | Latest CI verification | Pending |
 | Final QA approval | Pending |
 
-The previous automated results do not establish that all subsequent changes have passed regression testing.
+Earlier successful results do not establish that subsequent changes have passed regression testing.
 
-Detailed results are maintained in:
-
-- `docs/TEST_REPORT.md`
-- `docs/ENGINE_TEST_REPORT.md`
-- `docs/TRACEABILITY.md`
-- `docs/TEST_PLAN.md`
-- `docs/TEST_CASES.md`
+See `docs/TEST_REPORT.md` for detailed evidence.
 
 ### 6.4 Continuous Integration
 
-GitHub Actions provides automated checks for:
+GitHub Actions provides automated engine builds, engine unit tests and PHP syntax validation.
 
-- Building the C/C++ engine.
-- Running engine unit tests.
-- PHP syntax validation.
-
-The team uses pull requests, peer review and regression testing to manage software quality.
+The team uses pull requests, peer reviews and regression testing for quality management.
 
 ## 7. Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | HTML, CSS, JavaScript |
-| UI Framework | Bootstrap |
+| UI framework | Bootstrap |
 | Backend | PHP |
 | Database | MySQL / MariaDB |
-| Fare Engine | C |
-| Matching Engine | C++ |
+| Fare engine | C |
+| Matching engine | C++ |
 | Maps | Leaflet, OpenStreetMap data, CARTO |
-| Dashboard Charts | Chart.js |
-| Local Server | XAMPP |
-| API Testing | Postman |
-| Continuous Integration | GitHub Actions |
-| Version Control | Git and GitHub |
+| Charts | Chart.js |
+| Local server | XAMPP |
+| API testing | Postman |
+| Continuous integration | GitHub Actions |
+| Version control | Git and GitHub |
 
-Third-party components and licensing information are documented in:
+Third-party components are documented in `docs/THIRD_PARTY.md`.
 
-`docs/THIRD_PARTY.md`
-
-## 8. Installation and Setup
-
-### Requirements
-
-- Windows or compatible Linux environment.
-- XAMPP or equivalent Apache, PHP and MySQL setup.
-- PHP 8.
-- GCC and G++ compatible compiler.
-- Modern web browser.
-- Internet connection for external map tiles and CDN libraries.
-
-### Local Installation
+## 8. Installation
 
 1. Clone or download the application repository.
-2. Place the project inside `C:\xampp\htdocs\Jaben` on Windows.
+2. Place it inside `C:\xampp\htdocs\Jaben` on Windows.
 3. Start Apache and MySQL.
 4. Import `database/schema.sql` using phpMyAdmin.
-5. Build the C/C++ engine using `engine\build.bat` on Windows or `engine/build.sh` on Linux.
+5. Build the engine with `engine\build.bat` on Windows or `engine/build.sh` on Linux.
 6. Confirm the engine tests pass.
-7. Open the application in a web browser.
+7. Open http://localhost/Jaben/public/ in a browser.
 
-Application URL:
+The engine requires a compatible GCC/G++ compiler.
 
-http://localhost/Jaben/public/
+External map tiles and CDN libraries require internet access.
 
-Additional setup instructions are available in `README.md`.
+See `README.md` and `docs/USER_MANUAL.md` for further instructions.
 
 ## 9. Demo Accounts
 
@@ -304,43 +264,41 @@ Additional setup instructions are available in `README.md`.
 | Driver | karim@jaben.com | password |
 | Administrator | admin@jaben.com | password |
 
-These accounts are intended for local demonstration and testing only.
+These accounts are intended for local demonstration only.
 
 ## 10. Known Limitations
 
-- Fare calculations use straight-line distance rather than actual road distance.
-- Trip status uses periodic polling rather than real-time WebSocket communication.
-- Location selection is performed through the map.
+- Fare calculations use straight-line distance rather than road distance.
+- Trip status uses polling every 3 seconds.
+- Location selection is performed using the map.
 - Address-name search is not implemented.
-- Service area validation uses a rectangular coordinate boundary.
-- The application is designed for local demonstration.
+- Service area validation uses a rectangular boundary.
+- The application is intended for local demonstration.
 - Online payment processing is not implemented.
 - Real-time GPS tracking is not implemented.
 - A dedicated mobile application is not implemented.
 - Production HTTPS deployment is not configured.
-- External map tiles require internet access.
 - Engine binaries must be built for the target platform.
 
 ## 11. Future Improvements
 
-- Address and location-name search.
-- Real road routing and road-distance calculation.
-- Improved service area boundaries.
+- Address-name search.
+- Actual road routing.
+- Improved geographical service boundaries.
 - Real-time GPS tracking.
-- Online payment integration.
-- WebSocket-based trip status updates.
+- Online payments.
+- WebSocket-based trip updates.
 - Mobile application development.
-- Production server deployment.
-- HTTPS configuration.
+- Production deployment and HTTPS.
 - Additional performance and load testing.
 
-## 12. Project Contributors
+## 12. Contributors
 
 | Member | Student ID | Main Contributions |
 |---|---|---|
-| NIBIR MD FARDIN ISLAM | 20244161 | Project planning, requirements, architecture, database, change management, integration, final report and release coordination |
-| ISLAM MD RAKIBUL | 20244203 | Domain analysis, C/C++ engine, backend APIs, engine testing and engine test report |
-| SHAKIB MD SAJJAD | 20244094 | Survey, personas, user stories, use cases, wireframes, passenger and driver frontend, user manual |
+| NIBIR MD FARDIN ISLAM | 20244161 | Project plan, stakeholder interview, requirements, SRS and SDD, architecture, database, CR-01 coordination, integration, final report and release |
+| ISLAM MD RAKIBUL | 20244203 | Domain analysis, engine design, C/C++ engine, backend APIs, engine testing and engine report |
+| SHAKIB MD SAJJAD | 20244094 | Survey, personas, user stories, use cases, wireframes, UI style guide, passenger and driver frontend, user manual |
 | RAHMAN Md NAFEZUR | 20244141 | Meeting minutes, SRS and SDD assembly, traceability, test plan, test cases, admin dashboard, fare management, CI, Postman testing, service area validation, repeated map prevention, final test report, release notes and presentation |
 
 ## 13. Related Documentation
@@ -351,10 +309,10 @@ These accounts are intended for local demonstration and testing only.
 - [Test Cases](TEST_CASES.md)
 - [Test Report](TEST_REPORT.md)
 - [Engine Test Report](ENGINE_TEST_REPORT.md)
-- [Requirements Traceability Matrix](TRACEABILITY.md)
+- [Traceability Matrix](TRACEABILITY.md)
 - [Third-Party License Audit](THIRD_PARTY.md)
 - [User Manual](USER_MANUAL.md)
-- [Final Project Report](FINAL_REPORT.md)
+- [Final Report](FINAL_REPORT.md)
 - [Final Presentation](presentation/Jaben-final-presentation.pptx)
 
 ## 14. Release Approval
@@ -363,8 +321,6 @@ These accounts are intended for local demonstration and testing only.
 |---|---|---|
 | QA Lead | RAHMAN Md NAFEZUR | Final verification pending |
 | Project Lead | NIBIR MD FARDIN ISLAM | Release approval pending |
-
-The v1.0 release should be published after final regression testing, documentation review and project lead approval.
 
 The final release tag and publication date must be confirmed when the release is created.
 

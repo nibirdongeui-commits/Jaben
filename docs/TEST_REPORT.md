@@ -3,7 +3,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-05 | Nafez | Initial regression testing |
-| 1.1 | 2026-12-06 | Nafez | Windows regression results, service area fixes and release verification status |
+| 1.1 | 2026-12-06 | Nafez | Windows regression results, integrated bug fixes and release verification status |
 
 **Project:** Jaben Ride-Hailing System
 
@@ -20,22 +20,21 @@ Layout based on IEEE 829 (test summary report).
 - Engine report: `docs/ENGINE_TEST_REPORT.md`
 - Traceability: `docs/TRACEABILITY.md`
 
----
-
 ## 1. Summary
 
 | Level | Tool | Tests | Passed | Failed |
 |---|---|---|---|---|
-| Unit (engine) | C/C++ test program | 31 | 31 | 0 |
-| Command line (engine contract) | Manual engine checks, team report | 9 | 9 | 0 |
-| Integration (PHP to engine) | engine_timing.php | 5 | 5 | 0 |
+| Unit | C/C++ engine test program | 31 | 31 | 0 |
+| Command line | Manual engine contract checks | 9 | 9 | 0 |
+| Integration | engine_timing.php | 5 | 5 | 0 |
 | API regression | Postman / Newman | 77 assertions | 77 | 0 |
-| System (browser) | Manual | 18 | Pending | Pending |
-| CI | GitHub Actions | Engine and PHP checks | Verify latest run | Pending |
+| System browser tests | Manual | 18 | Pending | Pending |
+| Additional regression | Manual and API | 9 | Pending | Pending |
+| CI | GitHub Actions | Engine and PHP checks | Pending latest verification | Pending |
 
-**Verdict:** Previous automated regression tests passed successfully. Final release approval is pending verification of the latest integrated changes and manual browser tests.
+The command-line results are team-reported historical results.
 
----
+**Verdict:** Previous automated regression tests passed. Final release approval remains pending until the latest integrated changes and manual browser checks are verified.
 
 ## 2. Scope of Testing
 
@@ -44,8 +43,9 @@ Layout based on IEEE 829 (test summary report).
 - User registration and authentication.
 - Passenger fare estimation.
 - Passenger ride booking.
-- Driver matching engine.
-- Driver availability and location updates.
+- Driver matching.
+- Driver availability.
+- Driver location updates.
 - Ride lifecycle management.
 - Ride cancellation.
 - Driver rating.
@@ -61,13 +61,13 @@ Layout based on IEEE 829 (test summary report).
 
 The previous Windows regression run was performed after the Windows engine correction in PR #57.
 
-Additional changes integrated afterward include:
+Additional integrated changes include:
 
 - PR #63: Engine radius floating-point tolerance.
 - PR #64: Service area validation and repeated map prevention.
 - PR #67: Passenger map locking during an active trip.
 
-These changes require final regression verification before release sign-off.
+These changes require final regression testing before release approval.
 
 ### 2.3 Out of Scope
 
@@ -78,33 +78,34 @@ These changes require final regression verification before release sign-off.
 - Real road routing.
 - Large-scale production load testing.
 
----
-
 ## 3. Automated Test Results
 
-### 3.1 Test Environment
+### 3.1 Test Environments
 
-| Item | Configuration |
-|---|---|
-| Operating system | Microsoft Windows |
-| Server | XAMPP |
-| Web server | Apache |
-| PHP version | 8.2.12 |
-| Database | MySQL/MariaDB |
-| Database name | jaben_db |
-| Engine | C and C++ |
-| API testing tool | Postman |
-| Application URL | http://localhost/Jaben/public/ |
-| Tester | Nafez |
-| Previous test date | 2026-12-05 |
+| Run | Machine | PHP | Database | Tester / Source |
+|---|---|---|---|---|
+| A | Linux test machine | 8.3 | MariaDB 10.11 | Team-reported run, December 5 |
+| B | Windows PC, XAMPP | 8.2.12 | MySQL/MariaDB | Nafez, December 5 |
+
+Application URL:
+
+http://localhost/Jaben/public/
+
+Database:
+
+`jaben_db`
+
+A fresh test database should be imported from `database/schema.sql` before final regression testing.
 
 ### 3.2 Engine Unit Tests
 
-Command:
+Commands:
 
     engine\build.bat
 
-Previous observed result:
+    engine/build.sh
+
+Previous Windows result:
 
     31 passed, 0 failed
 
@@ -115,9 +116,9 @@ Previous observed result:
 | Failed | 0 |
 | Success rate | 100% |
 
-**Previous result: PASS**
+Both the team-reported Linux run and previous Windows run recorded passing engine tests.
 
-Final verification after PR #63: Pending.
+Final engine verification after PR #63: Pending.
 
 ### 3.3 PHP and Engine Integration
 
@@ -125,7 +126,7 @@ Command:
 
     php tests/integration/engine_timing.php
 
-| Check | Previous result |
+| Check | Previous Windows Result |
 |---|---|
 | Fare calculator execution | PASS |
 | Driver matcher execution | PASS |
@@ -136,16 +137,18 @@ Command:
 
 ### 3.4 Performance Results
 
-| Metric | Windows regression result |
-|---|---|
-| Fare calculator average | 17.6 ms |
-| Fare calculator maximum | 33.9 ms |
-| Driver matcher average | 19.8 ms |
-| Driver matcher maximum | 28.3 ms |
-| API average response time | 65 ms |
-| Postman execution duration | 8.95 seconds |
+| Metric | Run A: Team-reported Linux | Run B: Windows |
+|---|---|---|
+| Fare calculator average | 1.3 ms | 17.6 ms |
+| Fare calculator maximum | Not recorded here | 33.9 ms |
+| Driver matcher average | 3.3 ms | 19.8 ms |
+| Driver matcher maximum | Not recorded here | 28.3 ms |
+| API average response time | 17 ms | 65 ms |
+| Postman execution duration | Not recorded here | 8.95 seconds |
 
-The measured engine response times were within the project's performance targets.
+Previous engine response times were within the project's stated performance targets.
+
+Linux measurements are retained from the team's original report and were not independently reproduced during the Windows run.
 
 ### 3.5 API Regression Testing
 
@@ -153,9 +156,15 @@ Collection:
 
     tests/postman/jaben.postman_collection.json
 
-| Metric | Previous result |
+| Folder | Test Cases | Requests |
+|---|---|---|
+| Day 3 | TC-AUTH-01 to 05, TC-FARE-01, TC-SEC-01, TC-SEC-02, TC-ADM-01 to 04 | 12 |
+| Day 4 | TC-DRV-01 to 09, TC-PAS-01 to 11, TC-SEC-03, TC-ADM-05, TC-CR01-01 to 05, login/logout steps | 41 |
+| Total | Complete regression collection | 53 |
+
+| Metric | Previous Windows Result |
 |---|---|
-| Total requests in collection | 53 |
+| Requests in collection | 53 |
 | Total assertions | 77 |
 | Passed assertions | 77 |
 | Failed assertions | 0 |
@@ -165,11 +174,11 @@ Collection:
 
 **Previous result: PASS**
 
-Final regression after the latest integrated fixes: Pending.
+Final API regression after subsequent integrated fixes: Pending.
 
 ### 3.6 API Coverage
 
-The API regression suite covers:
+The previous regression suite covered:
 
 - Authentication and registration.
 - Incorrect password rejection.
@@ -177,22 +186,33 @@ The API regression suite covers:
 - Role-based access control.
 - Fare estimation.
 - Passenger booking.
-- Driver availability.
-- Driver location updates.
+- Driver availability and location updates.
 - Ride status transitions.
 - Ride cancellation.
 - Driver rating.
-- Admin dashboard.
+- Administrator dashboard.
 - User suspension and reactivation.
 - Fare rules updates.
 - Surge multiplier validation.
 - CR-01 requirements.
 
----
+Expected API behavior includes:
+
+- Incorrect password: HTTP 401.
+- Missing authentication: HTTP 401.
+- Unauthorized role: HTTP 403.
+- Invalid coordinates: HTTP 400.
+- Invalid ride state transition: HTTP 409.
+- Duplicate active booking: HTTP 409.
+- Going offline during a ride: HTTP 409.
+- Invalid surge value: rejected.
+- Completed ride fare equals the booking estimate.
 
 ## 4. Manual Browser Testing
 
-Testing should be performed using separate browser sessions for passengers, drivers and administrators.
+Use separate browser sessions for the passenger, driver and administrator.
+
+A fresh test database should be used.
 
 ### Demo Accounts
 
@@ -202,76 +222,81 @@ Testing should be performed using separate browser sessions for passengers, driv
 | Driver | karim@jaben.com | password |
 | Administrator | admin@jaben.com | password |
 
-### 4.1 System Test Cases
+### 4.1 Original System Tests
 
-| ID | Test | Expected Result | Result |
-|---|---|---|---|
-| S1 | Login with incorrect password | Error message displayed | Pending |
-| S2 | Register a passenger | New account created successfully | Pending |
-| S3 | Login as passenger | Booking page opens | Pending |
-| S4 | Select pickup and destination | Fare breakdown appears | Pending |
-| S5 | Driver switches online | Driver becomes available | Pending |
-| S6 | Driver changes map location | Location updates successfully | Pending |
-| S7 | Passenger books a ride | Matching driver is assigned | Pending |
-| S8 | Driver receives ride | Passenger information appears | Pending |
-| S9 | Complete ride lifecycle | Status updates in correct order | Pending |
-| S10 | Compare estimated and final fare | Fare amounts match | Pending |
-| S11 | Submit driver rating | Rating saved successfully | Pending |
-| S12 | Cancel a ride | Ride status becomes CANCELLED | Pending |
-| S13 | Driver goes offline during ride | Invalid operation rejected | Pending |
-| S14 | Open admin dashboard | Statistics and chart displayed | Pending |
-| S15 | Suspend and reactivate user | Account status changes correctly | Pending |
-| S16 | Change surge to 1.5 | New fare estimate increases | Pending |
-| S17 | Enter surge value of 6 | Invalid value rejected | Pending |
-| S18 | Open passenger and driver maps | Map tiles display correctly | Pending |
+| ID | Related Test | Steps | Expected Result | Result |
+|---|---|---|---|---|
+| S1 | TC-05 | Log in using an incorrect password | Error message displayed | Pending |
+| S2 | TC-01 | Register a passenger and log in | Account created and booking page opens | Pending |
+| S3 | TC-04 | Log in as Arif | Booking page opens | Pending |
+| S4 | TC-09, TC-10 | Select pickup and drop-off | Fare breakdown appears in BDT | Pending |
+| S5 | TC-DRV-01 | Log in as Karim and switch online | Driver becomes available | Pending |
+| S6 | TC-DRV-02 | Update driver location near Farmgate | Marker and location update | Pending |
+| S7 | TC-11, TC-12, TC-14 | Select pickup near Farmgate and book | Driver name, plate, rating and ETA appear | Pending |
+| S8 | TC-DRV-04 | Open assigned driver's window | New ride details appear | Pending |
+| S9 | TC-DRV-07 to 09 | Arrived, Start trip, Complete trip | Passenger status follows each transition | Pending |
+| S10 | FR-FARE-06 | Compare final fare and estimate | Same fare amount | Pending |
+| S11 | TC-PAS-07 | Submit four-star rating | Rating saved | Pending |
+| S12 | TC-PAS-10 | Book another ride and cancel | Ride cancelled and driver released | Pending |
+| S13 | TC-DRV-05 | Attempt to go offline during an active ride | Operation rejected | Pending |
+| S14 | TC-ADM-02 | Open admin dashboard | Statistics and chart displayed | Pending |
+| S15 | TC-ADM-03 | Suspend Nadia, test login, reactivate | Suspended login rejected | Pending |
+| S16 | TC-CR01-03, 04 | Change surge to 1.5 and estimate again | New fare increases | Pending |
+| S17 | TC-CR01-02, 05 | Enter surge 6, then restore normal rates | Invalid surge rejected | Pending |
+| S18 | Map inspection | Open passenger and driver maps | Map tiles display correctly | Pending |
+
+After surge testing, restore the default fare rates:
+
+- Base fare: 50 BDT.
+- Per-kilometer rate: 22 BDT.
+- Per-minute rate: 3.5 BDT.
+- Surge multiplier: 1.0.
 
 ### 4.2 Additional Regression Tests
 
-The following tests verify fixes introduced by PR #64 and PR #67.
+These tests verify fixes introduced by PR #64 and PR #67.
 
 | ID | Test | Expected Result | Result |
 |---|---|---|---|
-| S19 | Zoom out repeatedly | Repeated world maps are prevented | Pending |
-| S20 | Select an unsupported destination | Selection is rejected | Pending |
-| S21 | Estimate fare from Dhaka to Busan through the API | HTTP 400 returned | Pending |
-| S22 | Book a ride outside the service area through the API | HTTP 400 returned | Pending |
+| S19 | Zoom out repeatedly | World map does not repeat | Pending |
+| S20 | Attempt to select an unsupported destination | Selection is prevented or rejected | Pending |
+| S21 | Estimate a Dhaka-to-Busan fare through the API | HTTP 400 returned | Pending |
+| S22 | Submit an out-of-area booking through the API | HTTP 400 returned | Pending |
 | S23 | Select a supported local route | Fare calculated normally | Pending |
 | S24 | Submit invalid geographical coordinates | HTTP 400 returned | Pending |
-| S25 | Click booking button repeatedly while processing | Duplicate submissions prevented by UI | Pending |
-| S26 | Change selected points before fare response arrives | Outdated fare response ignored | Pending |
-| S27 | Change map points during an active trip | Passenger booking map remains locked | Pending |
+| S25 | Click booking repeatedly while processing | Duplicate UI submissions prevented | Pending |
+| S26 | Change points before fare response arrives | Outdated response ignored | Pending |
+| S27 | Attempt to change map points during an active trip | Booking map remains locked | Pending |
 
-### 4.3 Manual Testing Summary
+### 4.3 Manual Test Summary
 
-| Category | Total | Status |
-|---|---|---|
-| Original system tests | 18 | Pending |
-| Additional regression tests | 9 | Pending |
-| Total manual and additional checks | 27 | Pending |
+| Category | Total | Passed | Failed | Status |
+|---|---|---|---|---|
+| Original system checks | 18 | Pending | Pending | Not fully verified |
+| Additional regression checks | 9 | Pending | Pending | Not fully verified |
+| Total | 27 | Pending | Pending | Final verification required |
 
-Results must be updated after executing each test.
-
----
+Record actual results, tester and execution time after each test.
 
 ## 5. Defect Report
 
-| ID | Defect | Resolution | Status |
+| ID | Defect | Resolution | Retest Status |
 |---|---|---|---|
-| B1 | Blank line before PHP opening tag affected JSON responses | PR #37 | Fixed |
-| B2 | Negative zero displayed in surge breakdown | PR #38 | Fixed |
-| B3 | Driver rating was not limited correctly | PR #38 | Fixed |
-| B4 | Engine returned invalid JSON on Windows XAMPP | PR #57 | Fixed; previous regression passed |
-| B5 | Missing CARTO map key on driver page | PR #55 | Fixed; browser retest pending |
-| B6 | Floating-point error at 5 km matching boundary | PR #63 | Fixed in code; final retest pending |
-| B7 | World map repeated when zooming out | PR #64 | Fixed in code; retest pending |
-| B8 | Invalid or wrapped map coordinates | PR #64 | Fixed in code; retest pending |
-| B9 | International rides could be booked | PR #64 | Fixed in code; retest pending |
-| B10 | Unrealistic international fare estimates | PR #64 | Fixed in code; retest pending |
-| B11 | Booking map could be changed during an active trip | PR #67 | Fixed in code; retest pending |
+| B1 | Blank line before PHP opening tag affected JSON responses | PR #37 | Previous pass |
+| B2 | Negative zero displayed in surge breakdown | PR #38 | Previous pass: F13 |
+| B3 | Driver rating was not limited correctly | PR #38 | Previous pass: M17 |
+| B4 | Engine returned invalid JSON on Windows XAMPP | PR #57 | Previous regression passed |
+| B5 | Missing CARTO map key on driver page | PR #55 | Browser retest pending |
+| B6 | Floating-point error at the 5 km matching boundary | PR #63 | Final retest pending |
+| B7 | Repeated world maps when zooming out | PR #64 | Retest pending |
+| B8 | Invalid or wrapped geographical coordinates | PR #64 | Retest pending |
+| B9 | International rides could be booked | PR #64 | Retest pending |
+| B10 | Unrealistic international fare estimates | PR #64 | Retest pending |
+| B11 | Booking map could be changed during an active trip | PR #67 | Retest pending |
 
 ### 5.1 Service Area Validation
 
-During browser testing, an unsupported international ride was successfully booked from Dhaka to India, producing an unrealistic fare of approximately BDT 52,912.34.
+During browser testing, an unsupported international ride was successfully booked from Dhaka to India with an estimated fare of approximately BDT 52,912.34.
 
 The defect was identified by Nafez.
 
@@ -282,7 +307,7 @@ PR #64 introduced service area validation in:
 - `api/passenger/book_ride.php`
 - `public/assets/js/booking.js`
 
-The implementation uses the following service area:
+Configured service area:
 
 | Boundary | Coordinate |
 |---|---|
@@ -291,9 +316,9 @@ The implementation uses the following service area:
 | Minimum longitude | 90.20 |
 | Maximum longitude | 90.65 |
 
-Both pickup and destination coordinates must be within this configured rectangular service area.
+Both pickup and destination must fall within this region.
 
-This is a configured operating region, not an official administrative boundary.
+The region represents a rectangular operating area rather than an official administrative boundary.
 
 ### 5.2 Map Improvements
 
@@ -305,50 +330,50 @@ PR #64 introduced:
 - Coordinate normalization.
 - Frontend service area validation.
 - Server-side service area validation.
-- Protection against stale fare responses.
-- Protection against repeated booking clicks while processing.
+- Protection against outdated fare responses.
+- Protection against repeated booking clicks.
 
 PR #64 was merged into develop on December 5, 2026 UTC.
 
-PR #67 subsequently added passenger map locking during active trips.
+PR #67 subsequently introduced active trip map locking.
 
----
+### 5.3 Expected Driver Matching Behavior
+
+No driver found is not necessarily a defect.
+
+The matcher searches within 5 km of the pickup location. Demo drivers are located near Farmgate and Banani.
+
+Testing should distinguish unavailable drivers from genuine matching failures.
 
 ## 6. Requirements Verification
 
-| Requirement Area | Verification Status |
+| Requirement Area | Status |
 |---|---|
 | Authentication | Previous API tests passed |
 | Passenger booking | Previous API tests passed |
 | Fare calculation | Previous engine and API tests passed |
-| Driver matching | Previous engine and API tests passed |
+| Driver matching | Previous engine tests passed |
 | Driver operations | Previous API tests passed |
 | Ride lifecycle | Previous API tests passed |
-| Admin operations | Previous API tests passed |
+| Administrator operations | Previous API tests passed |
 | CR-01 fare rules | Previous API tests passed |
-| Service area restriction | Implementation merged; retest pending |
-| Map restrictions | Implementation merged; retest pending |
-| Active trip map locking | Implementation merged; retest pending |
+| Service area restrictions | Merged; retest pending |
+| Map restrictions | Merged; retest pending |
+| Active trip map locking | Merged; retest pending |
 
-Detailed requirement-to-test mappings are maintained in:
-
-    docs/TRACEABILITY.md
-
----
+Detailed requirement mappings are maintained in `docs/TRACEABILITY.md`.
 
 ## 7. Quality Assurance and CI
 
-GitHub Actions is used for automated quality checks.
+GitHub Actions provides:
 
-The CI workflow includes:
-
-- Building the C/C++ engine.
-- Running engine unit tests.
+- C/C++ engine compilation.
+- Engine unit testing.
 - PHP syntax validation.
 
-The QA process includes:
+The quality assurance process includes:
 
-- Peer code reviews.
+- Peer reviews.
 - Pull request verification.
 - Automated regression testing.
 - Manual browser testing.
@@ -356,39 +381,35 @@ The QA process includes:
 - Requirements traceability.
 - Release documentation.
 
-The latest CI results must be confirmed before release approval.
-
----
+Latest CI results must be confirmed before release approval.
 
 ## 8. Known Limitations
 
 - Straight-line distance is used instead of road distance.
-- Trip status updates use periodic polling.
-- The system is designed for localhost demonstration.
+- Trip status uses polling every 3 seconds.
+- The system is intended for localhost demonstration.
 - Online payments are not implemented.
-- Real GPS tracking is not implemented.
-- HTTPS production deployment is not configured.
-- Service area validation uses a rectangular coordinate boundary.
-- The application requires compiled engine binaries.
-- Location selection is performed through the map rather than address search.
-
----
+- Real-time GPS tracking is not implemented.
+- Production HTTPS deployment is not configured.
+- The service area uses a rectangular boundary.
+- The engine requires compiled binaries.
+- Location selection uses the map rather than address-name search.
 
 ## 9. Conclusion
 
-The previous Windows regression run of Jaben successfully completed:
+The previous Windows regression run completed:
 
-- 31 out of 31 engine unit tests.
-- 5 out of 5 integration checks.
-- 77 out of 77 API assertions.
+- 31 of 31 engine unit tests.
+- 5 of 5 integration checks.
+- 77 of 77 API assertions.
 
 No failures were observed in those automated runs.
 
-Additional defects involving map behavior, unsupported international rides and active trip map interaction were addressed in subsequent pull requests.
+The team's earlier Linux measurements are preserved as historical evidence.
 
-The final release candidate requires regression verification and manual browser testing before the project can receive final QA approval.
+Additional defects involving repeated maps, unsupported destinations and active trip map interaction were addressed through subsequent pull requests.
 
----
+The latest integrated release candidate requires final regression and browser verification before QA approval.
 
 ## 10. Sign-off
 
@@ -398,4 +419,3 @@ The final release candidate requires regression verification and manual browser 
 | Project Lead | NIBIR MD FARDIN ISLAM (20244161) | Release approval pending |
 
 **Final Release Status: Pending final verification.**
-
