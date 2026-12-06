@@ -1,18 +1,21 @@
-
 # Requirements Traceability Matrix
 
 **Project:** Jaben — Ride-Hailing Web Platform  
 **Document:** Requirements Traceability Matrix  
-**Version:** 1.2  
+**Version:** 1.3  
 **Author:** Nafez  
-**Date:** 2026-12-05  
-**Change in 1.2:** status of every requirement updated after the v1.0 regression run (`docs/TEST_REPORT.md`). Test IDs: unit F/M and command-line C = `docs/ENGINE_TEST_REPORT.md`; TC-* = Postman; S1 to S18 = browser checks in `docs/TEST_REPORT.md` section 4.
+**Student ID:** 20244141  
+**Date:** 2026-12-06  
+
+**Change in 1.3:** Updated verification statuses to distinguish previously passed automated tests from pending browser and release regression tests. Added traceability for service area validation, map restrictions and active trip map locking introduced by PR #64 and PR #67.
 
 ## 1. Purpose
 
 This document maps the functional and non-functional requirements defined in the Software Requirements Specification (SRS) to their corresponding user stories and verification activities.
 
-It ensures that requirements are accounted for during design, development, and testing.
+It ensures that requirements are accounted for during design, development and testing.
+
+Verification results are documented in `docs/TEST_REPORT.md` and `docs/ENGINE_TEST_REPORT.md`.
 
 ## 2. Traceability Matrix
 
@@ -20,108 +23,199 @@ It ensures that requirements are accounted for during design, development, and t
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-AUTH-01 | Register as a passenger or driver using name, email, phone number and password. | US-01 | Must | Functional test | Verified: S2 (browser) |
-| FR-AUTH-02 | Store passwords as secure hashes rather than plain text. | US-01 | Must | Security test | Verified: code check `password_hash` in register.php; bcrypt hashes in `users` |
-| FR-AUTH-03 | Authenticate users and direct passengers to the booking page, drivers to the driver dashboard, and admins to the admin dashboard. | US-01 | Must | Functional test | Verified: TC-AUTH-03, TC-ADM-01, S3, S5, S14 |
-| FR-AUTH-04 | Allow users to log out and end their active session. | US-01 | Must | Functional test | Verified: TC-AUTH-04, TC-AUTH-05 |
+| FR-AUTH-01 | Register as a passenger or driver using name, email, phone number and password. | US-01 | Must | Functional test | Implemented; S2 pending |
+| FR-AUTH-02 | Store passwords as secure hashes rather than plain text. | US-01 | Must | Security test | Previous code inspection: password_hash and bcrypt |
+| FR-AUTH-03 | Authenticate users and direct passengers to the booking page, drivers to the driver dashboard, and admins to the admin dashboard. | US-01 | Must | Functional test | Previous API pass: TC-AUTH-03, TC-ADM-01; S3, S5, S14 pending |
+| FR-AUTH-04 | Allow users to log out and end their active session. | US-01 | Must | Functional test | Previous pass: TC-AUTH-04, TC-AUTH-05 |
 
 ### 2.2 Passenger Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-PAS-01 | Select pickup and drop-off locations on a map. | US-04 | Must | UI / functional test | Verified: S4 |
-| FR-PAS-02 | Display an estimated fare before booking a ride. | US-02 | Must | Functional test | Verified: TC-FARE-01, S4 |
-| FR-PAS-03 | Show base fare, distance charge and surge component. | US-03 | Should | Functional test | Verified: TC-FARE-01, S4 |
-| FR-PAS-04 | Book a ride and assign the best available driver within 60 seconds or report no driver found. | US-04 | Must | Integration test | Verified: TC-PAS-01, S7 |
-| FR-PAS-05 | Display the matched driver's name, vehicle number and rating. | US-05 | Must | Functional test | Verified: TC-PAS-01, S7 |
-| FR-PAS-06 | Display ride status to the passenger. | US-06 | Must | Functional test | Verified: TC-PAS-03, TC-PAS-05, S9 |
-| FR-PAS-07 | Allow the passenger to cancel a ride before pickup. | US-07 | Must | Functional test | Verified: TC-PAS-10, TC-PAS-11, S12 |
-| FR-PAS-08 | Allow the passenger to rate the driver from 1 to 5 after ride completion. | US-08 | Should | Functional test | Verified: TC-PAS-06 to 08, S11 |
+| FR-PAS-01 | Select pickup and drop-off locations on a map. | US-04 | Must | UI / functional test | Implemented; S4 pending |
+| FR-PAS-02 | Display an estimated fare before booking a ride. | US-02 | Must | Functional test | Previous pass: TC-FARE-01; S4 pending |
+| FR-PAS-03 | Show base fare, distance charge and surge component. | US-03 | Should | Functional test | Previous pass: TC-FARE-01; S4 pending |
+| FR-PAS-04 | Book a ride and assign the best available driver within 60 seconds or report no driver found. | US-04 | Must | Integration test | Previous pass: TC-PAS-01; S7 pending |
+| FR-PAS-05 | Display the matched driver's name, vehicle number and rating. | US-05 | Must | Functional test | Previous pass: TC-PAS-01; S7 pending |
+| FR-PAS-06 | Display ride status to the passenger. | US-06 | Must | Functional test | Previous pass: TC-PAS-03, TC-PAS-05; S9 pending |
+| FR-PAS-07 | Allow the passenger to cancel a ride before pickup. | US-07 | Must | Functional test | Previous pass: TC-PAS-10, TC-PAS-11; S12 pending |
+| FR-PAS-08 | Allow the passenger to rate the driver from 1 to 5 after ride completion. | US-08 | Should | Functional test | Previous pass: TC-PAS-06 to 08; S11 pending |
 
 ### 2.3 Driver Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-DRI-01 | Allow the driver to switch availability between online and offline. | US-09 | Must | Functional test | Verified: TC-DRV-01, TC-DRV-05, S5, S13 |
-| FR-DRI-03 | Allow the driver to view pickup location, drop-off location and fare for an assigned ride. | US-10 | Must | Functional test | Verified: TC-DRV-04, S8 |
-| FR-DRI-04 | Allow the driver to update ride status to arrived, in progress and completed in the correct order. | US-11 | Must | State-transition test | Verified: TC-DRV-06 to 09, S9 |
+| FR-DRI-01 | Allow the driver to switch availability between online and offline. | US-09 | Must | Functional test | Previous pass: TC-DRV-01, TC-DRV-05; S5, S13 pending |
+| FR-DRI-03 | Allow the driver to view pickup location, drop-off location and fare for an assigned ride. | US-10 | Must | Functional test | Previous pass: TC-DRV-04; S8 pending |
+| FR-DRI-04 | Allow the driver to update ride status to arrived, in progress and completed in the correct order. | US-11 | Must | State-transition test | Previous pass: TC-DRV-06 to 09; S9 pending |
 
 ### 2.4 Fare and Surge Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-FARE-01 | Calculate estimated fare using the specified fare formula and round to two decimal places. | US-02 | Must | Unit test | Verified: unit F1 to F3, F10 |
-| FR-FARE-02 | Read fare parameters from the fare_rules table using the specified default values. | US-02 | Must | Integration test | Verified: TC-FARE-01 (default rates), TC-CR01-04 (new row used) |
-| FR-FARE-03 | Reject negative distance, duration or rates. | — | Must | Boundary / unit test | Verified: unit F7, F8 |
-| FR-FARE-04 | Reject non-numeric input, including NaN and infinity. | — | Must | Boundary / unit test | Verified: unit F9, command-line C3 |
-| FR-FARE-05 | Return base, distance, time and surge components for display. | US-03 | Should | Unit / API test | Verified: unit F11 to F13, TC-FARE-01 |
-| FR-FARE-06 | Keep the completed ride fare equal to the booking estimate. | US-02 | Should | Integration test | Verified: TC-DRV-09, TC-PAS-05, S10 |
-| FR-SURGE-01 | Restrict the surge multiplier to values between 1.0 and 5.0 inclusive. | US-02 | Must | Boundary / unit test | Verified: unit F4 to F6, TC-CR01-02 |
-| FR-SURGE-02 | Let the admin change fare rules, including surge (CR-01). | — | Should | API test TC-CR01-01, TC-CR01-02 | Verified: TC-CR01-01 to 05, S16 |
-| FR-SURGE-03 | Display the surge multiplier before booking confirmation when it is above 1.0. | US-03 | Should | UI / functional test | Verified: S16 (surge label and "Busy time" warning shown) |
+| FR-FARE-01 | Calculate estimated fare using the specified fare formula and round to two decimal places. | US-02 | Must | Unit test | Previous pass: F1 to F3, F10 |
+| FR-FARE-02 | Read fare parameters from the fare_rules table using the specified default values. | US-02 | Must | Integration test | Previous pass: TC-FARE-01, TC-CR01-04 |
+| FR-FARE-03 | Reject negative distance, duration or rates. | — | Must | Boundary / unit test | Previous pass: F7, F8 |
+| FR-FARE-04 | Reject non-numeric input, including NaN and infinity. | — | Must | Boundary / unit test | Previous pass: F9; command-line C3 reported |
+| FR-FARE-05 | Return base, distance, time and surge components for display. | US-03 | Should | Unit / API test | Previous pass: F11 to F13, TC-FARE-01 |
+| FR-FARE-06 | Keep the completed ride fare equal to the booking estimate. | US-02 | Should | Integration test | Previous pass: TC-DRV-09, TC-PAS-05; S10 pending |
+| FR-SURGE-01 | Restrict the surge multiplier to values between 1.0 and 5.0 inclusive. | US-02 | Must | Boundary / unit test | Previous pass: F4 to F6, TC-CR01-02 |
+| FR-SURGE-02 | Let the admin change fare rules, including surge (CR-01). | — | Should | API test TC-CR01-01, TC-CR01-02 | Previous pass: TC-CR01-01 to 05; S16 pending |
+| FR-SURGE-03 | Display the surge multiplier before booking confirmation when it is above 1.0. | US-03 | Should | UI / functional test | Implemented; S16 pending |
 
 ### 2.5 Driver Matching Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-MATCH-01 | Consider only online drivers who are not currently on another ride. | US-04, US-09 | Must | Integration test | Verified: TC-PAS-01 (online driver matched), code check `book_ride.php` |
-| FR-MATCH-02 | Calculate driver-to-pickup distance using Haversine distance. | US-04 | Must | Unit test | Verified: unit M1, M2 |
-| FR-MATCH-03 | Ignore drivers more than 5.0 km from the pickup location. | US-04 | Must | Boundary / unit test | Verified: unit M4 to M6 |
-| FR-MATCH-04 | Calculate eligible driver scores using distance and rating, with the specified rating defaults. | US-04 | Must | Unit test | Verified: unit M8, M9, M17 |
-| FR-MATCH-05 | Break score ties by distance, then by lower driver ID. | US-04 | Must | Unit test | Verified: unit M7, M10 |
-| FR-MATCH-06 | Report no driver found within 60 seconds when no eligible driver is available. | US-04 | Must | Integration test | Verified: command-line C6 (`matched_driver_id: null`) |
-| FR-MATCH-07 | Return ETA in whole minutes using an average city speed of 20 km/h and a minimum of one minute. | US-04 | Should | Unit test | Verified: unit M12 |
-| FR-MATCH-08 | Skip invalid-coordinate or malformed driver records without crashing. | US-04 | Must | Robustness test | Verified: unit M11, M15 |
+| FR-MATCH-01 | Consider only online drivers who are not currently on another ride. | US-04, US-09 | Must | Integration test | Previous pass: TC-PAS-01; booking code inspection |
+| FR-MATCH-02 | Calculate driver-to-pickup distance using Haversine distance. | US-04 | Must | Unit test | Previous pass: M1, M2 |
+| FR-MATCH-03 | Ignore drivers more than 5.0 km from the pickup location. | US-04 | Must | Boundary / unit test | Previous pass: M4 to M6; final retest after PR #63 pending |
+| FR-MATCH-04 | Calculate eligible driver scores using distance and rating, with the specified rating defaults. | US-04 | Must | Unit test | Previous pass: M8, M9, M17 |
+| FR-MATCH-05 | Break score ties by distance, then by lower driver ID. | US-04 | Must | Unit test | Previous pass: M7, M10 |
+| FR-MATCH-06 | Report no driver found within 60 seconds when no eligible driver is available. | US-04 | Must | Integration test | Command-line C6 reported pass; final retest pending |
+| FR-MATCH-07 | Return ETA in whole minutes using an average city speed of 20 km/h and a minimum of one minute. | US-04 | Should | Unit test | Previous pass: M12 |
+| FR-MATCH-08 | Skip invalid-coordinate or malformed driver records without crashing. | US-04 | Must | Robustness test | Previous pass: M11, M15 |
 
 ### 2.6 Administration Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| FR-ADM-01 | Display total users, online drivers, active rides and revenue on the admin dashboard. | US-12 | Must | Functional test | Verified: TC-ADM-02, TC-ADM-05, S14 |
-| FR-ADM-02 | Allow the admin to suspend or reactivate a user. | US-13 | Should | Functional / authorization test | Verified: TC-ADM-03, S15 |
-| FR-ADM-03 | Store each ride's times, pickup, drop-off and fare. | US-12 | Must | Database / integration test | Verified: TC-PAS-05 (times and final fare stored) |
-| FR-ADM-04 | Save new fare rates as a new fare_rules row; the newest row is used (CR-01). | — | Should | API test TC-CR01-02, TC-CR01-03 | Verified: TC-CR01-03, TC-CR01-04 |
-| FR-ADM-05 | Reject fare rates outside the allowed ranges (CR-01). | — | Must | API test TC-CR01-04, boundary test | Verified: TC-CR01-02, S17 |
+| FR-ADM-01 | Display total users, online drivers, active rides and revenue on the admin dashboard. | US-12 | Must | Functional test | Previous pass: TC-ADM-02, TC-ADM-05; S14 pending |
+| FR-ADM-02 | Allow the admin to suspend or reactivate a user. | US-13 | Should | Functional / authorization test | Previous pass: TC-ADM-03; S15 pending |
+| FR-ADM-03 | Store each ride's times, pickup, drop-off and fare. | US-12 | Must | Database / integration test | Previous pass: TC-PAS-05 |
+| FR-ADM-04 | Save new fare rates as a new fare_rules row; the newest row is used (CR-01). | — | Should | API test TC-CR01-02, TC-CR01-03 | Previous pass: TC-CR01-03, TC-CR01-04 |
+| FR-ADM-05 | Reject fare rates outside the allowed ranges (CR-01). | — | Must | API test TC-CR01-04, boundary test | Previous pass: TC-CR01-02; S17 pending |
 
 ### 2.7 Non-Functional Requirements
 
 | Requirement ID | Requirement Description | User Story ID | Priority | Verification Method | Status |
 |---|---|---|---|---|---|
-| NFR-PERF-01 | Fare estimate API responds in under 1 second on the demonstration laptop. | US-02 | Must | Performance test | Verified: Postman average 17 ms; engine_timing I2 |
-| NFR-PERF-02 | Driver matcher responds in under 500 milliseconds for 1,000 online drivers. | US-04 | Should | Performance test | Verified: unit M18, engine_timing I4 |
-| NFR-SEC-01 | Store passwords using PHP password_hash with bcrypt. | US-01 | Must | Security inspection / test | Verified: code check register.php / login.php |
-| NFR-SEC-02 | Handle values passed to engine programs using escapeshellarg(). | — | Must | Security inspection | Verified: TC-SEC-01, engine_timing I5 (v1.0 runs the engine with no shell at all, see ENGINE_TEST_REPORT section 6) |
-| NFR-SEC-03 | Use prepared statements for SQL queries. | — | Must | Code inspection / security test | Verified: code check (PDO prepared statements in every endpoint) |
-| NFR-SEC-04 | Reject driver and admin API requests without the required role using HTTP 403. | US-09, US-12 | Must | Authorization test | Verified: TC-SEC-02, TC-SEC-03 |
-| NFR-REL-01 | Identical fare and matching inputs produce identical outputs. | — | Must | Repeatability test | Verified: unit M10, engine_timing (20 identical runs) |
-| NFR-REL-02 | All engine unit tests shall pass before an engine change is merged. | — | Must | Automated test suite | Verified: GitHub Actions CI runs all engine tests on every PR |
-| NFR-USE-01 | A new passenger can book a ride within four clicks or fewer after login. | US-04 | Should | Usability test | Verified: S7 (pickup, drop-off, Book = 3 clicks) |
-| NFR-USE-02 | Display fares in BDT with two decimal places and the ৳ symbol. | US-02 | Should | UI inspection / test | Verified: S4 |
-| NFR-PORT-01 | Run on Windows 10/11 and Linux with XAMPP, PHP 8 and MySQL 8. | — | Must | Environment compatibility test | Verified: Windows XAMPP (Run B) and Linux (Run A) |
-| NFR-PORT-02 | Build engine programs using build.bat or build.sh with GCC/G++. | — | Must | Build verification | Verified: build.bat (Windows), build.sh (CI) |
-| NFR-MAIN-01 | Keep fare and matching logic separate from command-line wrappers for unit testing. | — | Should | Architecture / code inspection | Verified: code check (`fare.c`, `matcher.cpp` separate from wrappers) |
+| NFR-PERF-01 | Fare estimate API responds in under 1 second on the demonstration laptop. | US-02 | Must | Performance test | Previous Windows API average 65 ms; fare-specific final verification pending |
+| NFR-PERF-02 | Driver matcher responds in under 500 milliseconds for 1,000 online drivers. | US-04 | Should | Performance test | Previous pass: M18, engine_timing I4; Windows matcher average 19.8 ms |
+| NFR-SEC-01 | Store passwords using PHP password_hash with bcrypt. | US-01 | Must | Security inspection / test | Previous code inspection: register.php and login.php |
+| NFR-SEC-02 | Handle values passed to engine programs using escapeshellarg(). | — | Must | Security inspection | Previous pass: TC-SEC-01, engine_timing I5; PR #57 replaces shell execution with proc_open argument arrays |
+| NFR-SEC-03 | Use prepared statements for SQL queries. | — | Must | Code inspection / security test | Previous code inspection: PDO prepared statements |
+| NFR-SEC-04 | Reject driver and admin API requests without the required role using HTTP 403. | US-09, US-12 | Must | Authorization test | Previous pass: TC-SEC-02, TC-SEC-03 |
+| NFR-REL-01 | Identical fare and matching inputs produce identical outputs. | — | Must | Repeatability test | Previous pass: M10 and engine integration checks |
+| NFR-REL-02 | All engine unit tests shall pass before an engine change is merged. | — | Must | Automated test suite | CI configured; previous unit result 31/31; latest CI verification pending |
+| NFR-USE-01 | A new passenger can book a ride within four clicks or fewer after login. | US-04 | Should | Usability test | Implemented; S7 pending |
+| NFR-USE-02 | Display fares in BDT with two decimal places and the ৳ symbol. | US-02 | Should | UI inspection / test | Implemented; S4 pending |
+| NFR-PORT-01 | Run on Windows 10/11 and Linux with XAMPP, PHP 8 and MySQL 8. | — | Must | Environment compatibility test | Previous Windows regression passed; Linux results reported by team |
+| NFR-PORT-02 | Build engine programs using build.bat or build.sh with GCC/G++. | — | Must | Build verification | Previous Windows build passed; final build verification pending |
+| NFR-MAIN-01 | Keep fare and matching logic separate from command-line wrappers for unit testing. | — | Should | Architecture / code inspection | Implemented; previous inspection of fare.c and matcher.cpp |
 
-## 3. Traceability Status
+---
+
+## 3. Additional Defect Fix Traceability
+
+The following identifiers are supplementary regression tracking IDs. They do not replace or modify the approved SRS requirement IDs.
+
+### 3.1 Service Area and Map Improvements
+
+| Tracking ID | Improvement | Related Requirement | Implementation | Test | Status |
+|---|---|---|---|---|---|
+| FIX-01 | Prevent repeated world maps | FR-PAS-01 | PR #64 | S19 | Merged; retest pending |
+| FIX-02 | Restrict selection to the supported region | FR-PAS-01 | PR #64 | S20 | Merged; retest pending |
+| FIX-03 | Reject unsupported fare estimates | FR-PAS-02 | PR #64 | S21 | Merged; retest pending |
+| FIX-04 | Reject unsupported ride bookings | FR-PAS-04 | PR #64 | S22 | Merged; retest pending |
+| FIX-05 | Preserve supported local ride calculations | FR-FARE-01 | PR #64 | S23 | Merged; retest pending |
+| FIX-06 | Reject invalid geographical coordinates | NFR-SEC-02 | PR #64 | S24 | Merged; retest pending |
+| FIX-07 | Prevent repeated booking submissions through the UI | FR-PAS-04 | PR #64 | S25 | Merged; retest pending |
+| FIX-08 | Ignore outdated fare estimation responses | FR-PAS-02 | PR #64 | S26 | Merged; retest pending |
+| FIX-09 | Lock the passenger booking map during active trips | FR-PAS-06 | PR #67 | S27 | Merged; retest pending |
+
+### 3.2 Service Area Configuration
+
+| Boundary | Value |
+|---|---|
+| Minimum latitude | 23.60 |
+| Maximum latitude | 24.10 |
+| Minimum longitude | 90.20 |
+| Maximum longitude | 90.65 |
+
+The configured service area is a rectangular operating region around Dhaka and nearby areas.
+
+Both pickup and destination must be inside the supported region.
+
+The server-side APIs enforce the restriction independently of the frontend.
+
+### 3.3 Related Source Files
+
+| File | Responsibility |
+|---|---|
+| api/config/geo.php | Coordinate validation and service area checks |
+| api/passenger/estimate_fare.php | Reject unsupported fare requests |
+| api/passenger/book_ride.php | Reject unsupported bookings |
+| public/assets/js/booking.js | Map bounds, zoom restrictions, booking protection |
+| public/assets/js/trip.js | Active trip interaction |
+
+---
+
+## 4. Traceability Status
 
 | Status | Meaning |
 |---|---|
 | Specified | Requirement documented in the SRS |
 | Designed | Requirement represented in the system design |
-| Implemented | Requirement implemented in the system |
-| Verified | Requirement successfully tested |
+| Implemented | Requirement implemented in source code |
+| Previous pass | Associated test passed in an earlier regression run |
+| Reported pass | Result recorded in another team member's test report |
+| Pending | Test or final verification is not yet complete |
+| Merged | Implementation integrated into develop |
+| Verified | Requirement tested successfully against the identified release candidate |
 
-## 4. Notes
+A previous successful test does not automatically establish that all later changes are verified.
 
-- Requirement IDs, descriptions and priorities match SRS version 1.1.
-- User Story IDs follow the user stories documented in the SRS and user-stories.md.
-- A dash (—) means the requirement has no direct user story and is checked through technical or system verification.
+---
+
+## 5. Regression Test Summary
+
+| Test Category | Total | Passed | Failed | Status |
+|---|---|---|---|---|
+| Engine unit tests | 31 | 31 | 0 | Previous run |
+| Engine command-line checks | 9 | 9 | 0 | Team-reported run |
+| PHP engine integration | 5 | 5 | 0 | Previous run |
+| Postman assertions | 77 | 77 | 0 | Previous run |
+| Original browser checks | 18 | Pending | Pending | Final verification required |
+| Additional regression checks | 9 | Pending | Pending | Final verification required |
+
+### Previous Windows Performance Results
+
+| Metric | Result |
+|---|---|
+| PHP version | 8.2.12 |
+| Fare calculator average | 17.6 ms |
+| Fare calculator maximum | 33.9 ms |
+| Driver matcher average | 19.8 ms |
+| Driver matcher maximum | 28.3 ms |
+| API average response | 65 ms |
+| Postman execution duration | 8.95 seconds |
+
+The complete regression evidence is maintained in `docs/TEST_REPORT.md`.
+
+---
+
+## 6. Notes
+
+- Requirement IDs, descriptions and priorities are retained from the existing SRS v1.1 traceability matrix.
+- User Story IDs follow the SRS and user-stories.md.
+- A dash (—) means the requirement has no direct user story.
 - FR-DRI-02 is intentionally excluded because its behavior duplicates FR-MATCH-01.
 - FR-DRI-05 is not present in the current SRS.
-- FR-SURGE-02 moved from Won't to Should by change request CR-01 (SRS v1.1) and is implemented in v1.0.
-- Verified means at least one listed test passed in the v1.0 regression run.
-- If a browser check (S1 to S18) fails, change that row back to Implemented and open a bug issue.
+- FR-SURGE-02 moved from Won't to Should through CR-01.
+- PR #43 implemented fare rules administration and related API tests.
+- PR #57 corrected Windows engine execution.
+- PR #63 corrected floating-point tolerance at the driver matching radius boundary.
+- PR #64 introduced service area validation and map restrictions.
+- PR #67 introduced active trip map locking.
+- The additional FIX identifiers are defect tracking references, not newly approved SRS requirements.
+- Browser tests S1 to S18 and additional tests S19 to S27 must be updated using actual results.
+- The latest integrated release candidate requires final regression verification.
+- Any failed test must be documented and investigated before final release approval.
 
-## 5. Design References
+---
+
+## 7. Design References
 
 | Requirement Group | Design Reference |
 |---|---|
@@ -139,6 +233,36 @@ It ensures that requirements are accounted for during design, development, and t
 | NFR-PORT | [Architecture](design/architecture.md) |
 | NFR-MAIN | [Architecture](design/architecture.md), [Engine Design](design/engine-design.md) |
 
-Consolidated design baseline: [SDD v1.0](SDD.md).
+Consolidated design baseline: [SDD](SDD.md).
 
 Design review record: [Design Review Minutes](meetings/2026-12-04-design-review.md).
+
+---
+
+## 8. Related Documents
+
+- [Software Requirements Specification](SRS.md)
+- [Software Design Description](SDD.md)
+- [Test Plan](TEST_PLAN.md)
+- [Test Cases](TEST_CASES.md)
+- [Test Report](TEST_REPORT.md)
+- [Engine Test Report](ENGINE_TEST_REPORT.md)
+- [Third Party License Audit](THIRD_PARTY.md)
+- [Release Notes](RELEASE_NOTES.md)
+
+---
+
+## 9. Final Verification
+
+The previous automated regression run completed successfully with 31 engine unit tests, 5 integration checks and 77 API assertions passing.
+
+The traceability matrix retains the existing requirement mappings and records the additional map and service area improvements.
+
+Final release verification remains pending until the latest regression results and manual browser test results are recorded.
+
+| Role | Name | Status |
+|---|---|---|
+| QA Lead | RAHMAN Md NAFEZUR (20244141) | Final verification pending |
+| Project Lead | NIBIR MD FARDIN ISLAM (20244161) | Release approval pending |
+
+**Document status: Updated for release candidate verification.**
