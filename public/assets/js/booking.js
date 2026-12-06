@@ -68,6 +68,8 @@ const pointText = (p) =>
 
 // Handle map clicks.
 map.on('click', (event) => {
+    // No new points while a trip is active (tripRideId comes from trip.js).
+    if (typeof tripRideId !== 'undefined' && tripRideId) return;
 
     if (bookingInProgress) {
         return;
