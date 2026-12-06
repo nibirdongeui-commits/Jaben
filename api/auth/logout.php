@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+// POST /auth/logout.php - FR-AUTH-04 (docs/design/api-spec.md section 2)
+
 require_once __DIR__ . '/../config/response.php';
 
 $_SESSION = [];

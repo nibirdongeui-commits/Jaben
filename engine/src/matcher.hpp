@@ -1,4 +1,4 @@
-// matcher.hpp - Driver matching logic for Jaben? (FR-14)
+// matcher.hpp - Driver matching logic for Jaben (FR-MATCH-01 to FR-MATCH-08)
 //
 // Rule: among online drivers within 5 km of the pickup point, choose the one
 // with the lowest score, where
@@ -15,6 +15,7 @@ namespace jaben {
 
 constexpr double MAX_RADIUS_KM = 5.0;
 constexpr double AVG_CITY_SPEED_KMH = 20.0;
+constexpr double RADIUS_TOLERANCE_KM = 0.000001;  // 1 mm, for rounding only (FR-MATCH-03)
 
 struct Driver {
     int id;
@@ -33,7 +34,7 @@ struct Match {
 // Great-circle distance between two GPS points, in km.
 double haversine_km(double lat1, double lng1, double lat2, double lng2);
 
-// Lower is better. Rating is clamped to the range 0..5.
+// Lower is better. Rating is clamped to the range 1..5 (FR-MATCH-04).
 double match_score(double distance_km, double rating);
 
 // Minutes to reach the pickup at average city speed (at least 1).

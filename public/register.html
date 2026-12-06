@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jaben - Register</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar jb-header px-3 px-md-4">
+        <span class="navbar-brand">
+            <img src="assets/img/logo.svg" class="jb-logo" alt="" width="40" height="40">
+            JABEN
+        </span>
+    </nav>
+
+    <main class="jb-auth">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <!-- Welcome side (hidden on small screens) -->
+                <div class="col-lg-6 d-none d-lg-block">
+                    <span class="jb-hero-eyebrow">Join Jaben</span>
+                    <h2 class="jb-hero-title">Ride with us, or <span>drive</span> with us.</h2>
+                    <p class="jb-hero-text">One account is all you need. Passengers book rides in three clicks. Drivers get trips from people nearby.</p>
+                    <ul class="jb-features">
+                        <li>
+                            <span class="jb-feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                            </span>
+                            <span>Passengers<span class="jb-feature-sub">See the fare before you book.</span></span>
+                        </li>
+                        <li>
+                            <span class="jb-feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+                            </span>
+                            <span>Drivers<span class="jb-feature-sub">Add your licence and vehicle once.</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Register card -->
+                <div class="col-lg-6">
+                    <div class="card jb-auth-card">
+                        <div class="card-body">
+                            <h1 class="jb-auth-title">Create an account</h1>
+                            <p class="jb-auth-sub">It takes less than a minute.</p>
+
+                            <div id="alert" class="alert d-none" role="alert"></div>
+
+                            <form id="register-form" novalidate>
+                                <div class="mb-4">
+                                    <span class="form-label d-block">I am a</span>
+                                    <div class="jb-role-choice">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="role" id="role-passenger" value="passenger" checked>
+                                            <label class="form-check-label" for="role-passenger">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                                Passenger
+                                                <small>I need rides</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="role" id="role-driver" value="driver">
+                                            <label class="form-check-label" for="role-driver">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+                                                Driver
+                                                <small>I give rides</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="full_name" class="form-label">Full name</label>
+                                    <div class="jb-input-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                                        <input type="text" class="form-control" id="full_name" required placeholder="Your full name">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <div class="jb-input-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                        <input type="email" class="form-control" id="email" required placeholder="you@example.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone</label>
+                                    <div class="jb-input-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                                        <input type="tel" class="form-control" id="phone" required placeholder="01711111111">
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="password" class="form-label">Password (at least 6 characters)</label>
+                                    <div class="jb-input-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                                        <input type="password" class="form-control" id="password" required minlength="6" placeholder="Choose a password">
+                                    </div>
+                                </div>
+
+                                <!-- Shown only for drivers -->
+                                <div id="driver-fields" class="d-none">
+                                    <div class="jb-driver-section">
+                                        <p class="jb-section-label">Vehicle details</p>
+                                        <div class="mb-3">
+                                            <label for="license_no" class="form-label">License no.</label>
+                                            <div class="jb-input-icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg>
+                                                <input type="text" class="form-control" id="license_no">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="vehicle_model" class="form-label">Vehicle model</label>
+                                            <div class="jb-input-icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>
+                                                <input type="text" class="form-control" id="vehicle_model" placeholder="e.g. Toyota Axio">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="plate_number" class="form-label">Plate number</label>
+                                            <div class="jb-input-icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h12"/></svg>
+                                                <input type="text" class="form-control" id="plate_number" placeholder="e.g. Dhaka Metro-Ga 12-3456">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" id="register-btn" class="btn btn-success btn-lg-tall w-100">Create account</button>
+                            </form>
+
+                            <p class="jb-auth-foot mb-0">
+                                Already have an account? <a href="index.html">Log in</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/api.js"></script>
+    <script>
+        // US-01, FR-AUTH-01: register as passenger or driver.
+        const driverFields = document.getElementById('driver-fields');
+        document.querySelectorAll('input[name="role"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+                driverFields.classList.toggle('d-none', radio.value !== 'driver' || !radio.checked);
+            });
+        });
+
+        const value = (id) => document.getElementById(id).value.trim();
+
+        document.getElementById('register-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            hideAlert('alert');
+
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const body = {
+                role: role,
+                full_name: value('full_name'),
+                email: value('email'),
+                phone: value('phone'),
+                password: document.getElementById('password').value,
+            };
+            if (role === 'driver') {
+                body.license_no = value('license_no');
+                body.vehicle_model = value('vehicle_model');
+                body.plate_number = value('plate_number');
+            }
+
+            const button = document.getElementById('register-btn');
+            button.disabled = true;
+            const result = await apiPost('/auth/register.php', body);
+            button.disabled = false;
+
+            if (!result.success) {
+                showAlert('alert', result.message);
+                return;
+            }
+            showAlert('alert', 'Account created. Taking you to the login page...', 'success');
+            setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+        });
+    </script>
+</body>
+</html>

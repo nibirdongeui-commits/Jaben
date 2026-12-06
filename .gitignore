@@ -4,3 +4,6 @@
 .DS_Store
 Thumbs.db
 .vscode/
+engine/bin/
+engine/build/
+*.exe

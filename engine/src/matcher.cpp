@@ -1,4 +1,4 @@
-// matcher.cpp - Driver matching logic for Jaben? (FR-14)
+// matcher.cpp - Driver matching logic for Jaben (FR-MATCH-01 to FR-MATCH-08)
 #include "matcher.hpp"
 
 #include <algorithm>
@@ -47,7 +47,7 @@ double haversine_km(double lat1, double lng1, double lat2, double lng2) {
 }
 
 double match_score(double distance_km, double rating) {
-    const double r = std::max(0.0, std::min(5.0, rating));
+    const double r = std::max(1.0, std::min(5.0, rating));  // FR-MATCH-04: ratings count as 1 to 5
     return distance_km * (1.0 + (5.0 - r) / 10.0);
 }
 
@@ -70,7 +70,10 @@ Match find_best_driver(double pickup_lat, double pickup_lng,
         if (!valid_coordinates(d.lat, d.lng)) continue;
 
         const double distance = haversine_km(pickup_lat, pickup_lng, d.lat, d.lng);
-        if (distance > radius_km) continue;
+        // FR-MATCH-03: a driver exactly on the radius is included. Two floating-point
+        // results of the same distance can differ in the last bit between compilers
+        // (found on a Windows MinGW build), so allow 1 mm of rounding.
+        if (distance > radius_km + RADIUS_TOLERANCE_KM) continue;
 
         const double score = match_score(distance, d.rating);
         // Ties: closer driver first, then lower id, so the result is always the same.

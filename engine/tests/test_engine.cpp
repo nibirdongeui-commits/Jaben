@@ -4,6 +4,7 @@
 // analysis (Software Engineering, Ch 8). IDs match docs/ENGINE_TEST_REPORT.md.
 //
 // Build and run with engine/build.bat (Windows) or engine/build.sh (Linux/macOS).
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -33,7 +34,7 @@ static bool near(double a, double b, double tolerance = 0.005) {
 static const double BASE = 50.00, PER_KM = 22.00, PER_MIN = 3.50;
 
 static void test_fare() {
-    std::printf("Fare calculator (FR-13)\n");
+    std::printf("Fare calculator (FR-FARE, FR-SURGE)\n");
     double fare = -1;
 
     check(calculate_fare(5, 15, BASE, PER_KM, PER_MIN, 1.0, &fare) == FARE_OK && near(fare, 212.50),
@@ -56,11 +57,41 @@ static void test_fare() {
           "F9", "invalid: not-a-number input is rejected");
     check(calculate_fare(1.234, 0, 0, 1, 0, 1.0, &fare) == FARE_OK && near(fare, 1.23, 0.0001),
           "F10", "result is rounded to 2 decimal places");
+
+    FareParts p{};
+    check(calculate_fare_parts(5, 15, BASE, PER_KM, PER_MIN, 1.5, &p) == FARE_OK &&
+              near(p.base, 50.00) && near(p.distance_part, 110.00) && near(p.time_part, 52.50) &&
+              near(p.surge_part, 106.25) && near(p.total, 318.75),
+          "F11", "breakdown (FR-FARE-05): 50.00 + 110.00 + 52.50 + surge 106.25 = 318.75");
+
+    bool all_add_up = true;
+    const double distances[] = {0, 0.37, 3.6, 12.345, 40};
+    const double surges[] = {1.0, 1.25, 1.7, 3.33, 5.0};
+    for (double km : distances) {
+        for (double s : surges) {
+            calculate_fare_parts(km, km * 3, BASE, PER_KM, PER_MIN, s, &p);
+            if (!near(p.base + p.distance_part + p.time_part + p.surge_part, p.total, 0.0001)) {
+                all_add_up = false;
+            }
+        }
+    }
+    check(all_add_up, "F12", "parts always add up to the total (25 input combinations)");
+
+    // Without surge the surge part must be exactly 0.00, never -0.00 (rounding bug found in review).
+    bool never_negative_zero = true;
+    for (int i = 1; i <= 2000; ++i) {
+        const double km = i * 0.01;
+        calculate_fare_parts(km, std::ceil(km / 20.0 * 60.0), BASE, PER_KM, PER_MIN, 1.0, &p);
+        if (std::signbit(p.surge_part) || p.surge_part != 0.0) {
+            never_negative_zero = false;
+        }
+    }
+    check(never_negative_zero, "F13", "no surge -> surge part is 0.00, never -0.00 (0.01 to 20 km)");
 }
 
 static void test_matcher() {
     using namespace jaben;
-    std::printf("Driver matcher (FR-14)\n");
+    std::printf("Driver matcher (FR-MATCH)\n");
 
     const double LAT = 23.7800, LNG = 90.4000;           // pickup in Dhaka
     const double KM_PER_DEG_LAT = 111.195;               // 1 degree of latitude
@@ -109,6 +140,19 @@ static void test_matcher() {
     bool ok = true;
     load_drivers_csv("this_file_does_not_exist.csv", ok);
     check(!ok, "M16", "missing CSV file is reported as an error");
+
+    check(near(match_score(1.0, 0.0), 1.4) && near(match_score(1.0, 6.0), 1.0),
+          "M17", "rating is clamped to 1..5 (FR-MATCH-04): 0 counts as 1, 6 counts as 5");
+
+    std::vector<Driver> many;
+    for (int i = 1; i <= 1000; ++i) {
+        many.push_back({i, LAT + (i % 100) * 0.0004, LNG + (i / 100) * 0.0004, 3.0 + (i % 20) / 10.0});
+    }
+    const auto start = std::chrono::steady_clock::now();
+    m = find_best_driver(LAT, LNG, many);
+    const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+    std::printf("        (1,000 drivers matched in %.3f ms)\n", ms);
+    check(m.found && ms < 500.0, "M18", "1,000 online drivers matched in under 500 ms (NFR-PERF-02)");
 }
 
 int main() {
